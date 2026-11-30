@@ -1,6 +1,7 @@
 export type ContactDetails = {
   titleEmphasis: string;
   inquiryLabel: string;
+  directContactIntro: string | null;
   namePlaceholder: string;
   emailPlaceholder: string;
   messagePlaceholder: string;
@@ -50,6 +51,7 @@ export type SectionContent = {
   description: string | null;
   quote: string | null;
   signature: string | null;
+  signatureImage?: StrapiMedia | null;
   personName: string | null;
   personRole: string | null;
   backgroundColor: string | null;

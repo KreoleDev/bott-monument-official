@@ -477,11 +477,15 @@
 }
 
 .private-gallery-lightbox-panel {
+  --private-gallery-details-width: clamp(19rem, 22vw, 24rem);
+  --private-gallery-viewer-height: min(54rem, calc(100svh - clamp(5.5rem, 10svh, 7rem) - clamp(1.5rem, 4svh, 3rem)));
+  --private-gallery-viewer-width: calc(100vw - 2 * clamp(1rem, 4vw, 3rem));
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 2.6fr) minmax(19rem, 1fr);
-  width: min(100%, 88rem);
-  height: min(100%, 54rem);
+  grid-template-columns: minmax(0, 1fr) var(--private-gallery-details-width);
+  /* Follow the active photo's actual proportions, including its thumbnail strip. */
+  width: min(100%, calc((var(--private-gallery-viewer-height) - 4rem) * var(--private-gallery-photo-ratio, 1.3333) + var(--private-gallery-details-width)));
+  height: min(var(--private-gallery-viewer-height), calc((var(--private-gallery-viewer-width) - var(--private-gallery-details-width)) / var(--private-gallery-photo-ratio, 1.3333) + 4rem));
   max-height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -497,21 +501,9 @@
   min-width: 0;
   min-height: 0;
   height: 100%;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) 4rem;
   overflow: hidden;
   background: #1e1d1b;
-}
-
-.private-gallery-lightbox-visual::before {
-  position: absolute;
-  z-index: 0;
-  inset: -1rem;
-  content: "";
-  background-image: linear-gradient(rgba(20, 19, 18, 0.38), rgba(20, 19, 18, 0.38)), var(--private-gallery-photo);
-  background-position: center;
-  background-size: cover;
-  filter: blur(18px);
-  transform: scale(1.04);
 }
 
 .private-gallery-lightbox-visual > img {
@@ -645,7 +637,7 @@
   }
 
   .private-gallery-lightbox-panel {
-    grid-template-columns: minmax(0, 2.2fr) minmax(16rem, 1fr);
+    --private-gallery-details-width: clamp(16rem, 28vw, 19rem);
   }
 }
 
@@ -743,15 +735,15 @@
 
   .private-gallery-lightbox-visual {
     flex: 0 0 auto;
-    min-height: 16rem;
-    height: min(58svh, 34rem);
-    height: min(58dvh, 34rem);
-    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+    height: auto;
+    grid-template-rows: auto 4rem;
   }
 
   .private-gallery-lightbox-visual > img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: var(--private-gallery-photo-ratio, 1.3333);
     object-fit: contain;
   }
 

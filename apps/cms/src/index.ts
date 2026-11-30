@@ -1,5 +1,6 @@
 import type { Core } from "@strapi/strapi";
 import { seedPrivateGalleryCategories } from "./seeds/private-gallery-categories";
+import { seedContactDetails } from "./seeds/contact-details";
 import privateGalleryController from "./api/private-gallery/controllers/private-gallery";
 
 const revalidatedModels = [
@@ -81,6 +82,7 @@ export default {
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await seedPrivateGalleryCategories(strapi);
+    await seedContactDetails(strapi);
 
     await strapi.db.query("api::inquiry.inquiry").updateMany({
       where: { responseStatus: { $null: true } },

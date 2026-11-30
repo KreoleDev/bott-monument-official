@@ -13,12 +13,14 @@ export function PrivateGalleryDetailPhotos({
   selectedPhoto,
   loadingLabel,
   onNavigate,
+  onPhotoSize,
 }: {
   photos: StrapiMedia[];
   title: string;
   selectedPhoto: number;
   loadingLabel: string;
   onNavigate: (direction: number) => void;
+  onPhotoSize?: (url: string, width: number, height: number) => void;
 }) {
   const [settledPhotos, setSettledPhotos] = useState<Set<string>>(() => new Set());
   const touchStartX = useRef<number | null>(null);
@@ -48,7 +50,10 @@ export function PrivateGalleryDetailPhotos({
           fetchPriority={index === selectedPhoto ? "high" : "low"}
           hidden={index !== selectedPhoto}
           className={settledPhotos.has(photo.url) ? "is-loaded" : "is-loading"}
-          onLoad={() => settlePhoto(photo.url)}
+          onLoad={(event) => {
+            onPhotoSize?.(photo.url, event.currentTarget.naturalWidth, event.currentTarget.naturalHeight);
+            settlePhoto(photo.url);
+          }}
           onError={() => settlePhoto(photo.url)}
           onTouchStart={(event) => {
             touchStartX.current = event.changedTouches[0]?.clientX ?? null;

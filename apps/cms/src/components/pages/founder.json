@@ -23,6 +23,11 @@
     "signature": {
       "type": "string"
     },
+    "signatureImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "personName": {
       "type": "string"
     },

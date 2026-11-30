@@ -6,6 +6,8 @@ export interface ContactDetails extends Struct.ComponentSchema {
     displayName: 'details';
   };
   attributes: {
+    directContactIntro: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Speak directly with Drew, the artist.'>;
     email: Schema.Attribute.String;
     emailPlaceholder: Schema.Attribute.String;
     inquiryLabel: Schema.Attribute.String;
@@ -119,6 +121,7 @@ export interface PagesFounder extends Struct.ComponentSchema {
     personRole: Schema.Attribute.String;
     quote: Schema.Attribute.Text;
     signature: Schema.Attribute.String;
+    signatureImage: Schema.Attribute.Media<'images'>;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
     visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
