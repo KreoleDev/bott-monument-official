@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { getStrapiMediaUrl, type SectionContent } from "@/lib/strapi";
+import { SignatureImage } from "./signature-image";
 
 type FounderProps = {
   section: SectionContent | null;
@@ -23,6 +24,7 @@ export function Founder({ section }: FounderProps) {
   const title = section?.title ?? defaultTitle;
   const { firstLine, secondLine, prefix } = splitTitle(title);
   const imageUrl = getStrapiMediaUrl(section?.image) ?? "/profile_2.png";
+  const signatureUrl = getStrapiMediaUrl(section?.signatureImage);
   const founderBackground = section?.backgroundColor;
   const founderGradient = founderBackground?.match(
     /^linear-gradient\(\s*([-\d.]+deg)\s*,\s*(#[\da-f]{3,8})\s*,\s*(#[\da-f]{3,8})\s*,\s*(#[\da-f]{3,8})\s*\)$/i,
@@ -69,7 +71,19 @@ export function Founder({ section }: FounderProps) {
               <p className="press-page-quote">
                 {section?.quote}
               </p>
-              <p className="press-page-signature">{section?.signature ?? "Your signature"}</p>
+              {signatureUrl ? (
+                <div className="press-page-signature press-page-signature--image">
+                  <SignatureImage
+                    key={signatureUrl}
+                    src={signatureUrl}
+                    alt={section?.signatureImage?.alternativeText || `${section?.personName || section?.signature || "Artist"} signature`}
+                    width={section?.signatureImage?.width || 600}
+                    height={section?.signatureImage?.height || 180}
+                  />
+                </div>
+              ) : (
+                <p className="press-page-signature">{section?.signature ?? "Your signature"}</p>
+              )}
             </div>
 
             <div className="press-founder">

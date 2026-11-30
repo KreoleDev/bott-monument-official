@@ -38,6 +38,8 @@ export function ContactForm({
   locale: string;
 }) {
   const isPortuguese = locale.toLowerCase().startsWith("pt");
+  const directPhone = details.phone?.replace(/[^\d+]/g, "") || "";
+  const hasDirectPhone = /^\+?\d{7,15}$/.test(directPhone);
   const [pending, setPending] = useState(false);
   const [captchaVerified, setCaptchaVerified] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -117,6 +119,31 @@ export function ContactForm({
           disabled={pending || submitted}
         >
           <legend className="cm-label">{details.inquiryLabel}</legend>
+          {hasDirectPhone && (
+            <div className="cm-direct-contact">
+              {details.directContactIntro && (
+                <p className="cm-direct-intro">{details.directContactIntro}</p>
+              )}
+              <div className="cm-direct-actions">
+                <a className="cm-direct-link" href={`tel:${directPhone}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m7 3 3 5-2.5 2a15 15 0 0 0 6.5 6.5l2-2.5 5 3-1 3c-.3.8-1.1 1.2-2 1C10.1 19.6 4.4 13.9 3 6c-.2-.9.2-1.7 1-2l3-1Z" />
+                  </svg>
+                  {isPortuguese ? "Ligar ao Drew" : "Call Drew"}
+                </a>
+                <a className="cm-direct-link" href={`sms:${directPhone}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-4.6A9 9 0 1 1 21 11.5Z" />
+                    <path d="M8 9h8M8 13h5" />
+                  </svg>
+                  {isPortuguese ? "Enviar SMS ao Drew" : "Text Drew"}
+                </a>
+              </div>
+              <p className="cm-direct-divider">
+                {isPortuguese ? "Ou envia uma mensagem abaixo" : "Or send a message below"}
+              </p>
+            </div>
+          )}
           <label className="sr-only" htmlFor="cmName">
             Your name
           </label>

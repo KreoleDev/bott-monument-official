@@ -10,6 +10,10 @@
     "inquiryLabel": {
       "type": "string"
     },
+    "directContactIntro": {
+      "type": "string",
+      "default": "Speak directly with Drew, the artist."
+    },
     "namePlaceholder": {
       "type": "string"
     },

@@ -539,6 +539,24 @@ body[data-site-mode="secondary"] .site-nav.scrolled {
   padding-bottom: 0.9rem;
 }
 
+.press-page-signature--image::after {
+  display: none;
+}
+
+.press-page-signature-image {
+  display: block;
+  width: clamp(140px, 16vw, 220px);
+  max-width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.press-page-signature-image[hidden] {
+  display: none;
+}
+
 .press-page-signature::after {
   content: "";
   position: absolute;

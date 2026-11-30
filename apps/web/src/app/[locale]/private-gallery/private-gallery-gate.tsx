@@ -153,6 +153,7 @@ export function PrivateGalleryGate({
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState(0);
+  const [photoRatios, setPhotoRatios] = useState<Record<string, number>>({});
   const [settledCardImages, setSettledCardImages] = useState<Set<string>>(() => new Set());
   const categories = useMemo(() => {
     if (!images) return [];
@@ -323,17 +324,23 @@ export function PrivateGalleryGate({
               </div>
               {selectedImage !== null && visibleImages[selectedImage] && visibleImages[selectedImage].images[selectedPhoto] && typeof document !== "undefined" && createPortal(
                 <div className="private-gallery-lightbox" role="dialog" aria-modal="true" aria-label={visibleImages[selectedImage].title} onClick={() => setSelectedImage(null)}>
-                  <div className="private-gallery-lightbox-panel" onClick={(event) => event.stopPropagation()}>
+                  <div
+                    className="private-gallery-lightbox-panel"
+                    style={{ "--private-gallery-photo-ratio": photoRatios[visibleImages[selectedImage].images[selectedPhoto].url] || 4 / 3 } as CSSProperties}
+                    onClick={(event) => event.stopPropagation()}
+                  >
                     <button className="private-gallery-lightbox-close" type="button" aria-label={text.close} onClick={() => setSelectedImage(null)}>×</button>
-                    <div
-                      className="private-gallery-lightbox-visual"
-                      style={{ "--private-gallery-photo": `url("${privateGalleryImageLoader({ src: visibleImages[selectedImage].images[selectedPhoto].url, width: 160 })}")` } as CSSProperties}
-                    >
+                    <div className="private-gallery-lightbox-visual">
                       <PrivateGalleryDetailPhotos
                         photos={visibleImages[selectedImage].images}
                         title={visibleImages[selectedImage].title}
                         selectedPhoto={selectedPhoto}
                         loadingLabel={text.loadingPhoto}
+                        onPhotoSize={(url, width, height) => {
+                          if (width > 0 && height > 0) {
+                            setPhotoRatios((current) => current[url] === width / height ? current : { ...current, [url]: width / height });
+                          }
+                        }}
                         onNavigate={(direction) => setSelectedPhoto((index) => (index + activePhotoCount + direction) % activePhotoCount)}
                       />
                       <nav className="private-gallery-thumbnails" aria-label={text.galleryHeading}>

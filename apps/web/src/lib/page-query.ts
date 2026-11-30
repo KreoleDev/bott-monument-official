@@ -36,6 +36,7 @@ buttonLabel
 contact { id
 titleEmphasis
 inquiryLabel
+directContactIntro
 namePlaceholder
 emailPlaceholder
 messagePlaceholder
@@ -65,6 +66,7 @@ title
 description
 quote
 signature
+signatureImage { url alternativeText width height hash updatedAt }
 personName
 personRole
 image { url alternativeText }
