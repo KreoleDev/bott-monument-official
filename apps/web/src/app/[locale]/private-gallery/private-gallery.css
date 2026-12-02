@@ -383,7 +383,7 @@
 }
 
 .private-gallery-detail-loading {
-  inset: 0 0 3.9rem;
+  inset: 0;
   flex-direction: column;
   background: rgba(30, 29, 27, 0.72);
   color: #fff;
@@ -478,14 +478,14 @@
 
 .private-gallery-lightbox-panel {
   --private-gallery-details-width: clamp(19rem, 22vw, 24rem);
-  --private-gallery-viewer-height: min(54rem, calc(100svh - clamp(5.5rem, 10svh, 7rem) - clamp(1.5rem, 4svh, 3rem)));
-  --private-gallery-viewer-width: calc(100vw - 2 * clamp(1rem, 4vw, 3rem));
+  /* Use the full screen height on large monitors too (was capped at 54rem). */
+  --private-gallery-viewer-height: min(72rem, calc(100svh - clamp(5.5rem, 10svh, 7rem) - clamp(1.5rem, 4svh, 3rem)));
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--private-gallery-details-width);
-  /* Follow the active photo's actual proportions, including its thumbnail strip. */
-  width: min(100%, calc((var(--private-gallery-viewer-height) - 4rem) * var(--private-gallery-photo-ratio, 1.3333) + var(--private-gallery-details-width)));
-  height: min(var(--private-gallery-viewer-height), calc((var(--private-gallery-viewer-width) - var(--private-gallery-details-width)) / var(--private-gallery-photo-ratio, 1.3333) + 4rem));
+  /* Keep one viewport-sized frame while navigating between different photos. */
+  width: min(100%, 88rem);
+  height: var(--private-gallery-viewer-height);
   max-height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -495,24 +495,46 @@
 }
 
 .private-gallery-lightbox-visual {
+  --private-gallery-thumbnail-height: 3.25rem;
   position: relative;
   isolation: isolate;
   display: grid;
   min-width: 0;
   min-height: 0;
   height: 100%;
-  grid-template-rows: minmax(0, 1fr) 4rem;
+  /* One row: the thumbnail bar floats over the bottom of the photo. */
+  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   background: #1e1d1b;
+  /* Lets the photo box size itself against the frame (cqw / cqh). */
+  container-type: size;
+  /* Share of the photo that must stay visible: 1 = never crop (0.8 would allow 20%). */
+  --private-gallery-min-visible: 1;
+  /* The thumbnail bar floats, but the photo stays above it so nothing is hidden. */
+  --private-gallery-photo-area-height: calc(100cqh - var(--private-gallery-thumbnail-height));
 }
 
+/* The photo box matches the photo's shape inside the frame (minus the thumbnail bar),
+   so the whole photo shows. Lower --private-gallery-min-visible to allow some crop. */
 .private-gallery-lightbox-visual > img {
+  grid-area: 1 / 1;
+  place-self: center;
+  margin-bottom: var(--private-gallery-thumbnail-height);
+  display: block;
   position: relative;
   z-index: 1;
-  width: 100%;
-  height: 100%;
+  width: min(
+    100cqw,
+    var(--private-gallery-photo-area-height) * var(--private-gallery-photo-ratio, 1.3333) /
+      var(--private-gallery-min-visible)
+  );
+  height: min(
+    var(--private-gallery-photo-area-height),
+    100cqw / var(--private-gallery-photo-ratio, 1.3333) / var(--private-gallery-min-visible)
+  );
   min-height: 0;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   touch-action: pan-y;
 }
 
@@ -589,30 +611,64 @@
   right: 0.65rem;
   width: 2.25rem !important;
   height: 2.25rem !important;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
   border: 0 !important;
+  border-radius: 50%;
   background: transparent !important;
   color: #171717 !important;
-  font-size: 1.6rem !important;
+  cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
-.private-gallery-thumbnails {
+.private-gallery-lightbox-close:hover,
+.private-gallery-lightbox-close:focus-visible {
+  background: rgba(23, 23, 23, 0.07) !important;
+}
+
+.private-gallery-lightbox-close svg {
+  display: block;
+}
+
+.private-gallery-photo-toolbar {
+  grid-area: 1 / 1;
+  align-self: end;
+  height: var(--private-gallery-thumbnail-height);
   position: relative;
   z-index: 2;
   display: flex;
-  gap: 0.35rem;
-  padding: 0.45rem 0.65rem;
-  overflow-x: auto;
-  background: #1e1d1b;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  gap: 0.5rem;
+  padding-right: 0.65rem;
+  background: transparent;
 }
 
-.private-gallery-thumbnails button {
-  width: 3.5rem;
-  height: 3rem;
+.private-gallery-thumbnails {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  overflow-x: auto;
+  background: transparent;
+}
+
+.private-gallery-lightbox .private-gallery-thumbnails button {
+  width: 2.75rem;
+  height: 2rem;
+  padding: 0;
   flex: 0 0 auto;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 5px;
   background: #292929;
+  /* The bar has no background, so a soft shadow keeps thumbnails readable on light photos. */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .private-gallery-thumbnails button.is-active {
@@ -736,15 +792,13 @@
   .private-gallery-lightbox-visual {
     flex: 0 0 auto;
     min-height: 0;
-    height: auto;
-    grid-template-rows: auto 4rem;
-  }
-
-  .private-gallery-lightbox-visual > img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: var(--private-gallery-photo-ratio, 1.3333);
-    object-fit: contain;
+    /* Tall enough for a 2:3 portrait at full width (150vw),
+       but never taller than most of the screen. */
+    height: clamp(
+      20rem,
+      min(84svh, 150vw + var(--private-gallery-thumbnail-height)),
+      56rem
+    );
   }
 
   .private-gallery-lightbox-details {
@@ -762,8 +816,17 @@
     position: fixed;
     top: max(0.6rem, env(safe-area-inset-top, 0px));
     right: max(0.6rem, env(safe-area-inset-right, 0px));
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.94) !important;
+    /* Sits on the photo: a small dark glass button instead of a bright white disc. */
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: rgba(18, 18, 17, 0.55) !important;
+    color: #fff !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .private-gallery-lightbox-close:hover,
+  .private-gallery-lightbox-close:focus-visible {
+    background: rgba(18, 18, 17, 0.75) !important;
   }
 }
 
