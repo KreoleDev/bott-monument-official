@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { createPortal } from "react-dom";
-import { useEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { privateGalleryImageLoader } from "@/lib/private-gallery-images";
 import type { StrapiMedia } from "@/lib/strapi";
 import type { CmsPage } from "@/lib/pages";
@@ -153,7 +153,6 @@ export function PrivateGalleryGate({
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState(0);
-  const [photoRatios, setPhotoRatios] = useState<Record<string, number>>({});
   const [settledCardImages, setSettledCardImages] = useState<Set<string>>(() => new Set());
   const categories = useMemo(() => {
     if (!images) return [];
@@ -326,30 +325,30 @@ export function PrivateGalleryGate({
                 <div className="private-gallery-lightbox" role="dialog" aria-modal="true" aria-label={visibleImages[selectedImage].title} onClick={() => setSelectedImage(null)}>
                   <div
                     className="private-gallery-lightbox-panel"
-                    style={{ "--private-gallery-photo-ratio": photoRatios[visibleImages[selectedImage].images[selectedPhoto].url] || 4 / 3 } as CSSProperties}
                     onClick={(event) => event.stopPropagation()}
                   >
-                    <button className="private-gallery-lightbox-close" type="button" aria-label={text.close} onClick={() => setSelectedImage(null)}>×</button>
+                    <button className="private-gallery-lightbox-close" type="button" aria-label={text.close} onClick={() => setSelectedImage(null)}>
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                        <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+                      </svg>
+                    </button>
                     <div className="private-gallery-lightbox-visual">
                       <PrivateGalleryDetailPhotos
                         photos={visibleImages[selectedImage].images}
                         title={visibleImages[selectedImage].title}
                         selectedPhoto={selectedPhoto}
                         loadingLabel={text.loadingPhoto}
-                        onPhotoSize={(url, width, height) => {
-                          if (width > 0 && height > 0) {
-                            setPhotoRatios((current) => current[url] === width / height ? current : { ...current, [url]: width / height });
-                          }
-                        }}
                         onNavigate={(direction) => setSelectedPhoto((index) => (index + activePhotoCount + direction) % activePhotoCount)}
                       />
-                      <nav className="private-gallery-thumbnails" aria-label={text.galleryHeading}>
+                      <div className="private-gallery-photo-toolbar">
+                        <nav className="private-gallery-thumbnails" aria-label={text.galleryHeading}>
                         {visibleImages[selectedImage].images.map((photo, index) => (
                           <button key={`${visibleImages[selectedImage].title}-${photo.url}-${index}`} type="button" className={index === selectedPhoto ? "is-active" : ""} aria-label={`${visibleImages[selectedImage].title} — ${index + 1}`} aria-current={index === selectedPhoto ? "true" : undefined} onClick={() => setSelectedPhoto(index)}>
                             <Image src={privateGalleryImageLoader({ src: photo.url, width: 160 })} unoptimized alt="" width={84} height={60} />
                           </button>
                         ))}
-                      </nav>
+                        </nav>
+                      </div>
                     </div>
                     <aside className="private-gallery-lightbox-details">
                       <h2>{visibleImages[selectedImage].title}</h2>

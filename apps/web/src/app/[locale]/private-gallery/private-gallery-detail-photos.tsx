@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 import { privateGalleryImageLoader } from "@/lib/private-gallery-images";
 import type { StrapiMedia } from "@/lib/strapi";
 
@@ -13,16 +13,16 @@ export function PrivateGalleryDetailPhotos({
   selectedPhoto,
   loadingLabel,
   onNavigate,
-  onPhotoSize,
 }: {
   photos: StrapiMedia[];
   title: string;
   selectedPhoto: number;
   loadingLabel: string;
   onNavigate: (direction: number) => void;
-  onPhotoSize?: (url: string, width: number, height: number) => void;
 }) {
   const [settledPhotos, setSettledPhotos] = useState<Set<string>>(() => new Set());
+  // Real proportions read from each loaded file; the CMS does not always send width/height.
+  const [loadedRatios, setLoadedRatios] = useState<Record<string, number>>({});
   const touchStartX = useRef<number | null>(null);
   const active = photos[selectedPhoto];
 
@@ -31,6 +31,17 @@ export function PrivateGalleryDetailPhotos({
       if (current.has(url)) return current;
       return new Set(current).add(url);
     });
+  }
+
+  function recordRatio(url: string, image: HTMLImageElement) {
+    if (!image.naturalWidth || !image.naturalHeight) return;
+    const ratio = image.naturalWidth / image.naturalHeight;
+    setLoadedRatios((current) => (current[url] === ratio ? current : { ...current, [url]: ratio }));
+  }
+
+  function photoRatio(photo: StrapiMedia) {
+    if (photo.width && photo.height) return photo.width / photo.height;
+    return loadedRatios[photo.url] ?? 4 / 3;
   }
 
   return (
@@ -49,9 +60,14 @@ export function PrivateGalleryDetailPhotos({
           loading="eager"
           fetchPriority={index === selectedPhoto ? "high" : "low"}
           hidden={index !== selectedPhoto}
+          style={
+            {
+              "--private-gallery-photo-ratio": photoRatio(photo),
+            } as CSSProperties
+          }
           className={settledPhotos.has(photo.url) ? "is-loaded" : "is-loading"}
           onLoad={(event) => {
-            onPhotoSize?.(photo.url, event.currentTarget.naturalWidth, event.currentTarget.naturalHeight);
+            recordRatio(photo.url, event.currentTarget);
             settlePhoto(photo.url);
           }}
           onError={() => settlePhoto(photo.url)}
