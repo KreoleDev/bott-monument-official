@@ -36,7 +36,11 @@ export function loadTs(
     const loadedModule = { exports: {} };
     modules.set(filename, loadedModule);
     const source = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2020,
+        jsx: ts.JsxEmit.ReactJSX,
+      },
     }).outputText;
     const localRequire = (id) =>
       Object.hasOwn(mocks, id)

@@ -172,6 +172,7 @@ export interface PagesHero extends Struct.ComponentSchema {
     buttonLabel: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     eyebrow: Schema.Attribute.String;
+    highlightedText: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
