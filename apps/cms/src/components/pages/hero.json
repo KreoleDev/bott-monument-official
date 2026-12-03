@@ -18,6 +18,12 @@
       "type": "string",
       "description": "Gold italic text appended after the normal title. Leave empty for a plain title."
     },
+    "titleSize": {
+      "type": "integer",
+      "default": 100,
+      "min": 50,
+      "max": 150
+    },
     "description": {
       "type": "text"
     },

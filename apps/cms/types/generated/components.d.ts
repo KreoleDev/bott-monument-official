@@ -176,6 +176,7 @@ export interface PagesHero extends Struct.ComponentSchema {
     image: Schema.Attribute.Media<'images'>;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    titleSize: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
     video: Schema.Attribute.Media<'videos'>;
     visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
