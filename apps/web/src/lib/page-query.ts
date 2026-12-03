@@ -10,6 +10,7 @@ id
 visible
 eyebrow
 title
+highlightedText
 description
 buttonLabel
 buttonHref

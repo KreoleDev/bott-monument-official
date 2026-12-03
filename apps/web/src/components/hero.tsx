@@ -7,8 +7,8 @@ type HeroProps = {
 };
 
 export function Hero({ section, locale = "en" }: HeroProps) {
-  const title = section?.title ?? "Crafted to stand forever.";
-  const isDefaultTitle = title.trim().toLowerCase() === "crafted to stand forever.";
+  const title = section?.title?.trim() || "";
+  const highlightedText = section?.highlightedText?.trim() || "";
   const videoUrl = getStrapiMediaUrl(section?.video);
 
   return (
@@ -36,15 +36,9 @@ export function Hero({ section, locale = "en" }: HeroProps) {
       <div className="hero-content">
         {section?.eyebrow ? <p className="hero-eyebrow">{section.eyebrow}</p> : null}
         <h1 className="hero-title">
-          {isDefaultTitle ? (
-            <>
-              Crafted to
-              <br />
-              stand <em>forever.</em>
-            </>
-          ) : (
-            <>{title}</>
-          )}
+          {title}
+          {title && highlightedText ? " " : null}
+          {highlightedText ? <em>{highlightedText}</em> : null}
         </h1>
         {section?.description ? (
           <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">{section.description}</p>
