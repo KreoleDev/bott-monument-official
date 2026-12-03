@@ -584,6 +584,9 @@
     gap: 1rem;
     margin-bottom: 1.5rem;
   }
+  .cg-header {
+    width: 100%;
+  }
   .mag-access-trigger {
     position: static;
     transform: none;
@@ -603,7 +606,7 @@
     padding: 5rem 0 6.4rem;
   }
   .cg-header-shell {
-    width: min(92vw, 900px);
+    width: min(100%, 900px);
   }
   .cg-title {
     font-size: clamp(3.2rem, 7.5vw, 5.4rem);
@@ -663,7 +666,7 @@
   .cg-header-shell {
     min-height: 0;
     gap: 1rem;
-    width: min(92vw, 420px);
+    width: min(100%, 420px);
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 0;
