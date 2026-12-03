@@ -12,13 +12,20 @@
       "type": "string"
     },
     "title": {
-      "type": "string"
+      "type": "text",
+      "description": "Normal title text. Press Enter to insert a line break."
     },
     "highlightedText": {
-      "type": "string",
-      "description": "Gold italic text appended after the normal title. Leave empty for a plain title."
+      "type": "text",
+      "description": "Gold italic text after the title. Press Enter for line breaks, including at the start to place the highlight on a new line."
     },
     "titleSize": {
+      "type": "integer",
+      "default": 100,
+      "min": 50,
+      "max": 150
+    },
+    "highlightedTextSize": {
       "type": "integer",
       "default": 100,
       "min": 50,
@@ -42,12 +49,16 @@
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "video": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["videos"]
+      "allowedTypes": [
+        "videos"
+      ]
     }
   }
 }
