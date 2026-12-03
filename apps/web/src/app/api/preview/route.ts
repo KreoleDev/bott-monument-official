@@ -16,7 +16,8 @@ export async function GET(request: Request) {
       path === `/${segments[0]}/news`);
   if (!validPath) return new Response("Invalid preview path", { status: 400 });
   (await draftMode()).enable();
-  const response = NextResponse.redirect(new URL(path, url.origin));
+  // Keep the browser on its public host when Railway supplies an internal request origin.
+  const response = new NextResponse(null, { status: 307, headers: { Location: path } });
   response.headers.set("Referrer-Policy", "no-referrer");
   response.headers.set("Cache-Control", "no-store");
   return response;

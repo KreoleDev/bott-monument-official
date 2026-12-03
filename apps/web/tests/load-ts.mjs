@@ -9,6 +9,7 @@ export function loadTs(
   file,
   {
     env = {},
+    mocks = {},
     fetch = () => {
       throw new Error("Unexpected fetch");
     },
@@ -38,7 +39,9 @@ export function loadTs(
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
     }).outputText;
     const localRequire = (id) =>
-      id === "next/cache"
+      Object.hasOwn(mocks, id)
+        ? mocks[id]
+        : id === "next/cache"
         ? { unstable_cache: (fn) => fn }
         : id.startsWith("@/")
           ? load(path.resolve(fileURLToPath(new URL("../src", import.meta.url)), `${id.slice(2)}.ts`))
