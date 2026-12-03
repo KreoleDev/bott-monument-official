@@ -11,6 +11,7 @@ visible
 eyebrow
 title
 highlightedText
+titleSize
 description
 buttonLabel
 buttonHref

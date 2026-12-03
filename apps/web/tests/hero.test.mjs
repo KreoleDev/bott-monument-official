@@ -17,3 +17,11 @@ test("an empty highlight leaves every title plain, including the former special 
 test("a highlight can stand alone and is escaped as text", () => {
   assert.equal(heading({ title: "", highlightedText: "<blu>" }), "<em>&lt;blu&gt;</em>");
 });
+
+test("title size scales the heading and keeps the current size as the default", () => {
+  for (const [titleSize, scale] of [[undefined, 1], [80, 0.8], [120, 1.2], [0, 0.5], [300, 1.5]]) {
+    const html = renderToStaticMarkup(Hero({ section: { title: "Title", highlightedText: "ending", titleSize } }));
+    assert.ok(html.includes(`--hero-title-scale:${scale}`));
+    assert.ok(html.includes("<em>ending</em>"));
+  }
+});

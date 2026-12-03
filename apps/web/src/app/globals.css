@@ -270,7 +270,7 @@ body[data-site-mode="secondary"] .site-nav.scrolled {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: min(max(3.5rem, 7.94vw), 15vh);
+  font-size: calc(min(max(3.5rem, 7.94vw), 15vh) * var(--hero-title-scale, 1));
   line-height: 1;
   letter-spacing: -0.01em;
   color: var(--bone);
@@ -706,7 +706,7 @@ body[data-site-mode="secondary"] .site-nav.scrolled {
   }
 
   .hero-title {
-    font-size: clamp(5rem, 12vw, 7.4rem);
+    font-size: calc(clamp(5rem, 12vw, 7.4rem) * var(--hero-title-scale, 1));
     line-height: 0.95;
   }
 
@@ -1073,7 +1073,7 @@ body[data-site-mode="secondary"] .site-nav.scrolled {
     margin-bottom: 1rem;
   }
   .hero-title {
-    font-size: clamp(3.05rem, 14vw, 4.25rem);
+    font-size: calc(clamp(3.05rem, 14vw, 4.25rem) * var(--hero-title-scale, 1));
     line-height: 0.96;
     margin-bottom: 0;
   }
