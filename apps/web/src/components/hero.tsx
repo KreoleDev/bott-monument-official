@@ -7,12 +7,22 @@ type HeroProps = {
   locale?: string;
 };
 
-export function Hero({ section, locale = "en" }: HeroProps) {
-  const title = section?.title?.trim() || "";
-  const highlightedText = section?.highlightedText?.trim() || "";
-  const titleSize = typeof section?.titleSize === "number" && Number.isFinite(section.titleSize)
-    ? Math.min(150, Math.max(50, section.titleSize))
+function headingText(value?: string | null) {
+  // Keep editorial newlines, including the boundary between title and highlight.
+  return value?.trim() ? value.replace(/^[ \t]+|[ \t]+$/g, "") : "";
+}
+
+function headingSize(value?: number | null) {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.min(150, Math.max(50, value))
     : 100;
+}
+
+export function Hero({ section, locale = "en" }: HeroProps) {
+  const title = headingText(section?.title);
+  const highlightedText = headingText(section?.highlightedText);
+  const titleSize = headingSize(section?.titleSize);
+  const highlightedTextSize = headingSize(section?.highlightedTextSize);
   const videoUrl = getStrapiMediaUrl(section?.video);
 
   return (
@@ -41,7 +51,10 @@ export function Hero({ section, locale = "en" }: HeroProps) {
         {section?.eyebrow ? <p className="hero-eyebrow">{section.eyebrow}</p> : null}
         <h1
           className="hero-title"
-          style={{ "--hero-title-scale": titleSize / 100 } as CSSProperties}
+          style={{
+            "--hero-title-scale": titleSize / 100,
+            "--hero-highlight-scale": highlightedTextSize / 100,
+          } as CSSProperties}
         >
           {title}
           {title && highlightedText ? " " : null}

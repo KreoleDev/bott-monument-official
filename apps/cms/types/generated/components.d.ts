@@ -172,10 +172,11 @@ export interface PagesHero extends Struct.ComponentSchema {
     buttonLabel: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     eyebrow: Schema.Attribute.String;
-    highlightedText: Schema.Attribute.String;
+    highlightedText: Schema.Attribute.Text;
+    highlightedTextSize: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
     image: Schema.Attribute.Media<'images'>;
     textColor: Schema.Attribute.String;
-    title: Schema.Attribute.String;
+    title: Schema.Attribute.Text;
     titleSize: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
     video: Schema.Attribute.Media<'videos'>;
     visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
