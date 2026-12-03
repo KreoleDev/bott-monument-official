@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { getStrapiMediaUrl, type SectionContent } from "@/lib/strapi";
 import { localizedHref } from "@/lib/locale";
 
@@ -9,6 +10,9 @@ type HeroProps = {
 export function Hero({ section, locale = "en" }: HeroProps) {
   const title = section?.title?.trim() || "";
   const highlightedText = section?.highlightedText?.trim() || "";
+  const titleSize = typeof section?.titleSize === "number" && Number.isFinite(section.titleSize)
+    ? Math.min(150, Math.max(50, section.titleSize))
+    : 100;
   const videoUrl = getStrapiMediaUrl(section?.video);
 
   return (
@@ -35,7 +39,10 @@ export function Hero({ section, locale = "en" }: HeroProps) {
 
       <div className="hero-content">
         {section?.eyebrow ? <p className="hero-eyebrow">{section.eyebrow}</p> : null}
-        <h1 className="hero-title">
+        <h1
+          className="hero-title"
+          style={{ "--hero-title-scale": titleSize / 100 } as CSSProperties}
+        >
           {title}
           {title && highlightedText ? " " : null}
           {highlightedText ? <em>{highlightedText}</em> : null}
