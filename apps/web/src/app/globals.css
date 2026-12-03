@@ -252,7 +252,8 @@ body[data-site-mode="secondary"] .site-nav.scrolled {
   position: relative;
   z-index: 2;
   padding: 0 max(4rem, 4.23vw) 7rem;
-  max-width: max(900px, 47vw);
+  width: max-content;
+  max-width: 100%;
 }
 
 .hero-eyebrow {
