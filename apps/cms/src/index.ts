@@ -1,4 +1,7 @@
 import type { Core } from "@strapi/strapi";
+import { seedPrivateGalleryCategories } from "./seeds/private-gallery-categories";
+import { seedContactDetails } from "./seeds/contact-details";
+import privateGalleryController from "./api/private-gallery/controllers/private-gallery";
 
 const revalidatedModels = [
   "api::color-palette.color-palette",
@@ -46,7 +49,29 @@ export default {
    *
    * This gives you an opportunity to extend code.
    */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    strapi.customFields.register({
+      name: "private-gallery-photos",
+      type: "json",
+    });
+    strapi.server.routes({
+      type: "admin",
+      prefix: "/private-gallery",
+      routes: [{
+        method: "POST",
+        path: "/upload",
+        handler: async (ctx: any) => privateGalleryController.upload(ctx),
+        config: { policies: ["admin::isAuthenticatedAdmin"] },
+        info: { pluginName: "admin" },
+      }, {
+        method: "GET",
+        path: "/photo/:id",
+        handler: async (ctx: any) => privateGalleryController.adminPhoto(ctx),
+        config: { policies: ["admin::isAuthenticatedAdmin"] },
+        info: { pluginName: "admin" },
+      }],
+    });
+  },
 
   /**
    * An asynchronous bootstrap function that runs before
@@ -55,7 +80,15 @@ export default {
    * This gives you an opportunity to set up your data model,
    * run jobs, or perform some special logic.
    */
-  bootstrap({ strapi }: { strapi: Core.Strapi }) {
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await seedPrivateGalleryCategories(strapi);
+    await seedContactDetails(strapi);
+
+    await strapi.db.query("api::inquiry.inquiry").updateMany({
+      where: { responseStatus: { $null: true } },
+      data: { responseStatus: "new" },
+    });
+
     strapi.db.lifecycles.subscribe({
       models: revalidatedModels,
       afterCreate() {

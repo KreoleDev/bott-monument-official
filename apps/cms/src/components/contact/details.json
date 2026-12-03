@@ -7,14 +7,12 @@
     "titleEmphasis": {
       "type": "string"
     },
-    "counterText": {
-      "type": "string"
-    },
     "inquiryLabel": {
       "type": "string"
     },
-    "inquiryTypes": {
-      "type": "text"
+    "directContactIntro": {
+      "type": "string",
+      "default": "Speak directly with Drew, the artist."
     },
     "namePlaceholder": {
       "type": "string"
@@ -39,16 +37,6 @@
     },
     "email": {
       "type": "string"
-    },
-    "totalCommissions": {
-      "type": "integer",
-      "min": 0,
-      "max": 100
-    },
-    "remainingCommissions": {
-      "type": "integer",
-      "min": 0,
-      "max": 100
     }
   }
 }

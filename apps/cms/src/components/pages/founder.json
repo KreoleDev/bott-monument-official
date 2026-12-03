@@ -4,6 +4,10 @@
     "displayName": "Founder"
   },
   "attributes": {
+    "visible": {
+      "type": "boolean",
+      "default": true
+    },
     "eyebrow": {
       "type": "string"
     },
@@ -18,6 +22,11 @@
     },
     "signature": {
       "type": "string"
+    },
+    "signatureImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
     },
     "personName": {
       "type": "string"

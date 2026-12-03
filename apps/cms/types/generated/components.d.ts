@@ -6,34 +6,18 @@ export interface ContactDetails extends Struct.ComponentSchema {
     displayName: 'details';
   };
   attributes: {
-    counterText: Schema.Attribute.String;
+    directContactIntro: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Speak directly with Drew, the artist.'>;
     email: Schema.Attribute.String;
     emailPlaceholder: Schema.Attribute.String;
     inquiryLabel: Schema.Attribute.String;
-    inquiryTypes: Schema.Attribute.Text;
     messagePlaceholder: Schema.Attribute.Text;
     namePlaceholder: Schema.Attribute.String;
     note: Schema.Attribute.Text;
     phone: Schema.Attribute.String;
-    remainingCommissions: Schema.Attribute.Integer &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 100;
-          min: 0;
-        },
-        number
-      >;
     studio: Schema.Attribute.String;
     successMessage: Schema.Attribute.Text;
     titleEmphasis: Schema.Attribute.String;
-    totalCommissions: Schema.Attribute.Integer &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 100;
-          min: 0;
-        },
-        number
-      >;
   };
 }
 
@@ -103,6 +87,7 @@ export interface PagesContact extends Struct.ComponentSchema {
     eyebrow: Schema.Attribute.String;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -118,6 +103,7 @@ export interface PagesFeaturedIn extends Struct.ComponentSchema {
     features: Schema.Attribute.Relation<'oneToMany', 'api::feature.feature'>;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -135,8 +121,10 @@ export interface PagesFounder extends Struct.ComponentSchema {
     personRole: Schema.Attribute.String;
     quote: Schema.Attribute.Text;
     signature: Schema.Attribute.String;
+    signatureImage: Schema.Attribute.Media<'images'>;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -157,6 +145,7 @@ export interface PagesGallery extends Struct.ComponentSchema {
     >;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -187,6 +176,7 @@ export interface PagesHero extends Struct.ComponentSchema {
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
     video: Schema.Attribute.Media<'videos'>;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -199,6 +189,7 @@ export interface PagesMarquee extends Struct.ComponentSchema {
     backgroundColor: Schema.Attribute.String;
     items: Schema.Attribute.Component<'marquee.item', true>;
     textColor: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -220,6 +211,62 @@ export interface PagesNews extends Struct.ComponentSchema {
     quote: Schema.Attribute.Text;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+  };
+}
+
+export interface PagesPrivateGallery extends Struct.ComponentSchema {
+  collectionName: 'components_pages_private_galleries';
+  info: {
+    description: 'Copy and colors for the private gallery access and gallery view.';
+    displayName: 'Private Gallery Page';
+  };
+  attributes: {
+    accentColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#9A6F2C'>;
+    accessCheckEyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'A PRIVATE COLLECTION'>;
+    accessCheckTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter your email'>;
+    accessDeniedMessage: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'We couldn\u2019t find active gallery access for that email. Check the address or contact us for help.'>;
+    backgroundColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#F8F4EB'>;
+    backgroundEndColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#E8DFD0'>;
+    backgroundMiddleColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#F2ECE1'>;
+    borderColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#D4C8B1'>;
+    buttonColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#C9A050'>;
+    buttonTextColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#171510'>;
+    checkingLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Checking access\u2026'>;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Enter the email address approved for access to view this private collection.'>;
+    emailLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Email address'>;
+    emailPlaceholder: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'you@example.com'>;
+    emptyGalleryMessage: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'There are no photos in the gallery yet. Please check back later.'>;
+    errorMessage: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'We couldn\u2019t check access right now. Please try again.'>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'BOTT MONUMENT \u00B7 PRIVATE GALLERY'>;
+    mutedTextColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#746D61'>;
+    submitLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Open the gallery'>;
+    surfaceColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#FFFFFF'>;
+    surfaceTextColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#1E1208'>;
+    textColor: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#1E1208'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'A collection of memories'>;
   };
 }
 
@@ -238,6 +285,7 @@ export interface PagesShowroom extends Struct.ComponentSchema {
     showroom: Schema.Attribute.Component<'showroom.details', false>;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -252,6 +300,7 @@ export interface PagesTestimonials extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -370,6 +419,7 @@ declare module '@strapi/strapi' {
       'pages.hero': PagesHero;
       'pages.marquee': PagesMarquee;
       'pages.news': PagesNews;
+      'pages.private-gallery': PagesPrivateGallery;
       'pages.showroom': PagesShowroom;
       'pages.testimonials': PagesTestimonials;
       'shared.seo': SharedSeo;

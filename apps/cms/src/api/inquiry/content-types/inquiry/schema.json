@@ -19,20 +19,20 @@
       "type": "email",
       "required": true
     },
-    "inquiryType": {
-      "type": "string",
-      "required": true,
-      "maxLength": 150
-    },
     "message": {
       "type": "text",
       "maxLength": 5000
+    },
+    "attachment": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
     },
     "submissionLocale": {
       "type": "string",
       "default": "en"
     },
-    "status": {
+    "responseStatus": {
       "type": "enumeration",
       "enum": ["new", "reviewed", "replied"],
       "default": "new"

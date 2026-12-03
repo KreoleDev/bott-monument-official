@@ -1,10 +1,7 @@
 export type ContactDetails = {
   titleEmphasis: string;
-  counterText: string;
-  totalCommissions: number;
-  remainingCommissions: number;
   inquiryLabel: string;
-  inquiryTypes: string;
+  directContactIntro: string | null;
   namePlaceholder: string;
   emailPlaceholder: string;
   messagePlaceholder: string;
@@ -48,11 +45,13 @@ export type SectionContent = {
   showroom: ShowroomDetails | null;
   galleryAccess: GalleryAccess | null;
   sectionKey: string;
+  visible: boolean | null;
   eyebrow: string | null;
   title: string | null;
   description: string | null;
   quote: string | null;
   signature: string | null;
+  signatureImage?: StrapiMedia | null;
   personName: string | null;
   personRole: string | null;
   backgroundColor: string | null;
@@ -67,12 +66,23 @@ export type SectionContent = {
 export type StrapiMedia = {
   url: string;
   alternativeText: string | null;
+  width?: number | null;
+  height?: number | null;
+  hash?: string | null;
+  updatedAt?: string | null;
 };
 
-export function getStrapiMediaUrl(media?: StrapiMedia | null) {
+export function getStrapiMediaUrl(media?: StrapiMedia | null, version?: string | null) {
   if (!media?.url) return null;
-  if (/^https?:\/\//i.test(media.url)) return media.url;
-  const url = process.env.STRAPI_URL?.replace(/\/$/, "");
-  if (!url || !media.url.startsWith("/") || media.url.startsWith("//")) return null;
-  return `${url}${media.url}`;
+  const cacheVersion = version || media.updatedAt || media.hash;
+  const withVersion = (value: string) => {
+    if (!cacheVersion) return value;
+    const url = new URL(value);
+    url.searchParams.set("v", cacheVersion);
+    return url.toString();
+  };
+  if (/^https?:\/\//i.test(media.url)) return withVersion(media.url);
+  const origin = process.env.STRAPI_URL?.replace(/\/$/, "");
+  if (!origin || !media.url.startsWith("/") || media.url.startsWith("//")) return null;
+  return withVersion(`${origin}${media.url}`);
 }

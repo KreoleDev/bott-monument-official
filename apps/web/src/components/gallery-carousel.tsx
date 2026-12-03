@@ -4,9 +4,24 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { SectionContent } from "@/lib/strapi";
 import type { GalleryItem } from "@/lib/gallery";
-import { localizedHref } from "@/lib/locale";
 import { startGalleryMotion } from "./gallery-motion";
+import { GalleryAccessForm } from "./gallery-access-form";
 import "./gallery.css";
+
+function EmphasizedLastWord({ title }: { title: string | null }) {
+  const text = title?.trim();
+  if (!text) return null;
+  const match = text.match(/^(.*?)(\S+)(\s*)$/);
+  if (!match) return text;
+  const [, before, lastWord, trailingSpace] = match;
+  return (
+    <>
+      {before}
+      <em>{lastWord}</em>
+      {trailingSpace}
+    </>
+  );
+}
 
 export function GalleryCarousel({
   section,
@@ -19,14 +34,15 @@ export function GalleryCarousel({
 }) {
   const viewport = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const successDialog = useRef<HTMLDialogElement>(null);
+  const transitioningToSuccess = useRef(false);
   const savedOverflow = useRef<string | null>(null);
   const [useReducedMobileSet, setUseReducedMobileSet] = useState(false);
+  const [accessOpen, setAccessOpen] = useState(false);
   const access = section.galleryAccess;
   const visibleItems = useMemo(
     () =>
-      useReducedMobileSet && items.length > 4
-        ? items.filter((_, index) => index % 3 !== 2)
-        : items,
+      useReducedMobileSet && items.length > 4 ? items.filter((_, index) => index % 3 !== 2) : items,
     [items, useReducedMobileSet],
   );
 
@@ -55,6 +71,7 @@ export function GalleryCarousel({
     savedOverflow.current = document.body.style.overflow;
     dialog.current.showModal();
     document.body.style.overflow = "hidden";
+    setAccessOpen(true);
   }
   function restoreScroll() {
     if (savedOverflow.current !== null) {
@@ -62,16 +79,30 @@ export function GalleryCarousel({
       savedOverflow.current = null;
     }
   }
+  function handleAccessDialogClose() {
+    if (transitioningToSuccess.current) {
+      transitioningToSuccess.current = false;
+      setAccessOpen(false);
+      successDialog.current?.showModal();
+      document.body.style.overflow = "hidden";
+      return;
+    }
+    restoreScroll();
+    setAccessOpen(false);
+  }
   function closeAccess() {
     dialog.current?.close();
     restoreScroll();
+    setAccessOpen(false);
   }
-  const requestHref = localizedHref(
-    locale,
-    access?.requestHref && /^(#[\w-]+|\/(?!\/))/.test(access.requestHref)
-      ? access.requestHref
-      : "#contact",
-  );
+  function showSuccess() {
+    transitioningToSuccess.current = true;
+    dialog.current?.close();
+  }
+  function closeSuccess() {
+    successDialog.current?.close();
+    restoreScroll();
+  }
 
   return (
     <section
@@ -88,13 +119,7 @@ export function GalleryCarousel({
         <div className="cg-header-shell">
           <div className="cg-header">
             <h2 className="cg-title" id="gallery-title">
-              {section.title === "A Gallery of Lasting Tributes" ? (
-                <>
-                  A Gallery of Lasting<em>Tributes</em>
-                </>
-              ) : (
-                section.title
-              )}
+              <EmphasizedLastWord title={section.title} />
             </h2>
           </div>
           {access && (
@@ -140,6 +165,7 @@ export function GalleryCarousel({
                     alt={item.image?.alternativeText || item.title}
                     width={560}
                     height={720}
+                    sizes="(max-width: 600px) 176px, (max-width: 900px) 231px, (max-width: 1300px) 264px, 308px"
                     draggable={false}
                     style={{ objectPosition: item.imagePosition || "center center" }}
                   />
@@ -147,6 +173,23 @@ export function GalleryCarousel({
                     <h3>{item.title}</h3>
                     {item.subtitle && <em>{item.subtitle}</em>}
                   </div>
+                  {access && (
+                    <button
+                      className="cg-card-more"
+                      type="button"
+                      aria-label={`${locale.toLowerCase().startsWith("pt") ? "Saber mais sobre" : "See more about"} ${item.title}`}
+                      title={locale.toLowerCase().startsWith("pt") ? "Saber mais" : "See more"}
+                      aria-haspopup="dialog"
+                      aria-controls="magAccessModal"
+                      onClick={openAccess}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle className="cg-card-more-ring" cx="12" cy="12" r="9.5" />
+                        <path d="M10.5 10.5H12v6m-1.5 0h3" />
+                        <circle className="cg-card-more-dot" cx="12" cy="7.2" r="0.8" />
+                      </svg>
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -160,7 +203,7 @@ export function GalleryCarousel({
           className="mag-access-modal"
           aria-labelledby="magAccessTitle"
           aria-describedby="magAccessCopy"
-          onClose={restoreScroll}
+          onClose={handleAccessDialogClose}
           onClick={(e) => {
             if (e.target === e.currentTarget) closeAccess();
           }}
@@ -181,17 +224,55 @@ export function GalleryCarousel({
             <p className="mag-access-copy" id="magAccessCopy">
               {access.description}
             </p>
-            <div className="mag-access-actions">
-              <a className="mag-access-primary" href={requestHref} onClick={closeAccess}>
-                {access.requestLabel}
-              </a>
-              <button className="mag-access-secondary" type="button" onClick={closeAccess}>
-                {access.dismissLabel}
-              </button>
-            </div>
+            {accessOpen && (
+              <GalleryAccessForm
+                locale={locale}
+                submitLabel={access.requestLabel || undefined}
+                dismissLabel={access.dismissLabel || undefined}
+                onClose={closeAccess}
+                onSuccess={showSuccess}
+              />
+            )}
           </div>
         </dialog>
       )}
+      <dialog
+        ref={successDialog}
+        className="mag-access-modal mag-access-success-modal"
+        aria-labelledby="magAccessSuccessTitle"
+        aria-describedby="magAccessSuccessCopy"
+        onClose={restoreScroll}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeSuccess();
+        }}
+      >
+        <div className="mag-access-card">
+          <button
+            className="mag-access-close"
+            type="button"
+            aria-label="Close"
+            onClick={closeSuccess}
+          >
+            ✕
+          </button>
+          <p className="mag-access-kicker">
+            {locale.toLowerCase().startsWith("pt") ? "PEDIDO RECEBIDO" : "REQUEST RECEIVED"}
+          </p>
+          <h3 className="mag-access-title" id="magAccessSuccessTitle">
+            {locale.toLowerCase().startsWith("pt") ? "Pedido enviado" : "Request submitted"}
+          </h3>
+          <p className="mag-access-copy" id="magAccessSuccessCopy">
+            {locale.toLowerCase().startsWith("pt")
+              ? "O teu pedido foi submetido. Vais receber um email com um link quando for aprovado."
+              : "Your request was submitted. You will receive an email with a link when it is approved."}
+          </p>
+          <div className="mag-access-success-actions">
+            <button className="mag-access-primary" type="button" onClick={closeSuccess}>
+              {locale.toLowerCase().startsWith("pt") ? "Fechar" : "Close"}
+            </button>
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 }

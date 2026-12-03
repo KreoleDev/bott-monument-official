@@ -71,9 +71,17 @@ Variables:
 Leave `S3_BUCKET` empty only for a disposable preview. A Railway disk loses
 uploads when the service is recreated. Production media is the bucket.
 
+The private gallery photo field uses a separate, access-controlled file route.
+When `RAILWAY_VOLUME_MOUNT_PATH` is available, its files are stored in the
+`.private-gallery-uploads` subdirectory of that mounted volume. For the CMS
+volume mounted at `/app/public`, the private files are stored at
+`/app/public/.private-gallery-uploads`; the leading dot keeps Strapi's static
+file server from exposing them. Existing photos outside the volume must be
+copied into this directory or uploaded again.
+
 Create the first admin user on the public `/admin` URL. Then create two API
 tokens: `web-readonly` (read-only) and `web-inquiries` (custom, only
-`api::inquiry.inquiry.create`).
+`api::inquiry.inquiry.create` and `api::gallery-access.gallery-access.create`).
 
 ### Next.js
 
@@ -87,7 +95,7 @@ Variables, all server-only:
 | --- | --- |
 | `STRAPI_URL` | Public HTTPS URL of Strapi |
 | `STRAPI_API_TOKEN` | `web-readonly` |
-| `STRAPI_INQUIRY_TOKEN` | `web-inquiries` |
+| `STRAPI_INQUIRY_TOKEN` | `web-inquiries`, with Inquiry and Gallery Access create plus upload/media create permission for up to three images |
 | `STRAPI_PREVIEW_TOKEN` | Optional second read-only token for drafts |
 | `PREVIEW_SECRET`, `REVALIDATION_SECRET` | Same values as Strapi |
 | `MEDIA_ORIGINS` | Public bucket origin |
@@ -123,13 +131,14 @@ The committed `handoff/` archive stays unused.
 - Strapi preview opens `/api/preview?secret=…&path=/{locale}` or `/{locale}/news`.
 - Webhook **Website content refresh**: `https://PUBLIC_SITE/api/revalidate`, header `x-revalidation-secret` equal to `REVALIDATION_SECRET`, events publish, unpublish, update and delete. Replace the local webhook URL. Do not copy the local secret.
 - Public pages revalidate after 60 seconds. The webhook marks them stale. Draft preview is uncached.
-- Inquiry email stays off until a real sender and recipient exist. Then set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `INQUIRY_NOTIFICATION_TO` and `INQUIRY_NOTIFICATIONS_ENABLED=true`. A failed send still keeps the saved inquiry. The visitor does not get an automatic reply.
+- SMTP is required before launch, decided 2026-10-29. Use a sender on the client's domain. Until those credentials exist, admin email stays off. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `ADMIN_NOTIFICATION_TO`, and `ADMIN_NOTIFICATIONS_ENABLED=true`. Existing `INQUIRY_NOTIFICATION_TO` and `INQUIRY_NOTIFICATIONS_ENABLED` values are accepted as a fallback. A failed send does not undo the saved request. Visitors do not get an automatic inquiry reply. Turning Gallery Access active sends the visitor the seven-day link.
 
 ## 5. Launch checks
 
 - Web: `npm run lint`, `npm test`, `npm run typecheck`, `npm run build -- --webpack`.
 - CMS: `npm test`, `npx tsc --noEmit`, `npx tsc -p src/admin/tsconfig.json --noEmit`, `npm run build`.
 - On the live URLs: home in English, `/` language redirect, gallery images from the bucket, contact form stored as an Inquiry, preview banner and exit, publish then refresh, mobile layout, keyboard and reduced motion.
+- Receive the studio notice for a real inquiry and for a private-gallery request, and the visitor approval message with the seven-day link.
 - Replace the sample phone, commission availability, copyright year and placeholder testimonials before launch.
 - Re-test the Strapi 5.53 admin editor aliases when upgrading Strapi.
 

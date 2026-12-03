@@ -1,0 +1,869 @@
+.private-gallery-layout {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+}
+
+.private-gallery-shell {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--pg-accent, var(--gold)) 18%, transparent), transparent 34rem),
+    var(--pg-background, var(--bone));
+  color: var(--pg-text, var(--mahogany));
+}
+
+.private-gallery-shell:has(.private-gallery-page--gate) {
+  height: 100svh;
+}
+
+.private-gallery-shell:has(.private-gallery-page--open) {
+  background: #f7f4ef;
+  color: #141414;
+}
+
+.private-gallery-shell::before,
+.private-gallery-shell::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.private-gallery-shell::before {
+  opacity: 0.28;
+  background:
+    radial-gradient(ellipse at 15% 75%, color-mix(in srgb, var(--pg-accent, var(--gold)) 14%, transparent), transparent 32rem),
+    radial-gradient(ellipse at 88% 68%, color-mix(in srgb, var(--pg-text, var(--mahogany)) 12%, transparent), transparent 36rem);
+}
+
+.private-gallery-shell::after {
+  opacity: 0.22;
+  background: repeating-linear-gradient(132deg, transparent 0 72px, color-mix(in srgb, var(--pg-border, #50412a) 35%, transparent) 73px 74px);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 82%, transparent);
+}
+
+.private-gallery-page {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem);
+}
+
+.private-gallery-page--gate {
+  flex: 1 1 auto;
+  padding: clamp(5rem, 10svh, 7rem) clamp(1rem, 5vw, 4rem) clamp(2.25rem, 4.5svh, 3.5rem);
+}
+
+.private-gallery-page--open {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: clamp(7.5rem, 11vh, 9rem) clamp(1.25rem, 3.1vw, 3.25rem) clamp(3rem, 5vw, 5rem);
+  background: #f7f4ef;
+  color: #141414;
+}
+
+.private-gallery-page--open .private-gallery-art,
+.private-gallery-shell:has(.private-gallery-page--open)::before,
+.private-gallery-shell:has(.private-gallery-page--open)::after {
+  display: none;
+}
+
+.private-gallery-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.private-gallery-header {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto clamp(2.5rem, 6vh, 4.5rem);
+  text-align: center;
+}
+
+.private-gallery-header > p,
+.private-gallery-gate-kicker {
+  color: var(--pg-accent, var(--gold));
+  font-family: var(--font-utility, Arial, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.private-gallery-header > p {
+  margin: 0 0 1.15rem;
+}
+
+.private-gallery-header h1 {
+  margin: 0;
+  color: var(--pg-text, var(--mahogany));
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2.75rem, 7vw, 5.75rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.private-gallery-header--open {
+  width: min(100%, 90rem);
+  max-width: 90rem;
+  margin: 0 auto 1rem;
+  text-align: left;
+}
+
+.private-gallery-header--open > p {
+  display: none;
+}
+
+.private-gallery-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.private-gallery-header-row h1 {
+  font-size: clamp(2rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--pg-text, #1e1208);
+}
+
+.private-gallery-header-intro {
+  margin: 0.35rem 0 0;
+  color: #45413d;
+  font-family: var(--font-utility, Arial, sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.private-gallery-gate {
+  position: relative;
+  width: min(100%, 570px);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(1.7rem, 4vw, 2.6rem);
+  border: 1px solid var(--pg-border, rgba(80, 65, 42, 0.2));
+  border-radius: 4px;
+  background: var(--pg-surface, rgba(248, 244, 235, 0.91));
+  box-shadow: 0 30px 90px rgba(30, 26, 20, 0.14), inset 0 1px rgba(255, 255, 255, 0.45);
+  color: var(--pg-surface-text, var(--mahogany));
+  backdrop-filter: blur(14px);
+}
+
+.private-gallery-gate-kicker {
+  margin: 0 0 0.8rem;
+  text-align: center;
+}
+
+.private-gallery-gate h2 {
+  margin: 0;
+  color: var(--pg-surface-text, var(--mahogany));
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.private-gallery-intro {
+  max-width: 34rem;
+  margin: 1.1rem auto 2rem;
+  color: color-mix(in srgb, var(--pg-surface-text, #1e1208) 70%, transparent);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.private-gallery-gate form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.private-gallery-gate label {
+  color: var(--pg-surface-text, var(--mahogany));
+  font-family: var(--font-utility, Arial, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.private-gallery-gate input {
+  width: 100%;
+  min-height: 54px;
+  box-sizing: border-box;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--pg-border, rgba(80, 65, 42, 0.28));
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pg-surface, #fff) 94%, white);
+  color: var(--pg-surface-text, var(--mahogany));
+  font: 1rem var(--font-utility, Arial, sans-serif);
+}
+
+.private-gallery-gate input::placeholder {
+  color: color-mix(in srgb, var(--pg-surface-text, #1e1208) 56%, transparent);
+  opacity: 1;
+}
+
+.private-gallery-gate input:focus-visible,
+.private-gallery-gate button:focus-visible {
+  outline: 2px solid var(--pg-accent, var(--gold));
+  outline-offset: 3px;
+}
+
+.private-gallery-gate button {
+  min-height: 52px;
+  border: 1px solid var(--pg-button, var(--mahogany));
+  border-radius: 2px;
+  background: var(--pg-button, var(--mahogany));
+  color: var(--pg-button-text, var(--bone));
+  font-family: var(--font-utility, Arial, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+.private-gallery-gate button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--pg-button, var(--mahogany));
+}
+
+.private-gallery-gate button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.private-gallery-gate form button {
+  margin-top: 0.25rem;
+}
+
+.private-gallery-message {
+  max-width: 40rem;
+  min-height: 1.5em;
+  margin: 1rem auto 0;
+  color: var(--pg-muted, #746d61);
+  font-family: var(--font-utility, Arial, sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.private-gallery-open {
+  width: min(100%, 90rem);
+  margin: 0 auto;
+}
+
+.private-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.private-gallery-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 auto 1.25rem;
+}
+
+.private-gallery-categories button {
+  min-height: 2rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #fff;
+  color: #191919;
+  font: 500 0.66rem var(--font-utility, Arial, sans-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.private-gallery-categories button:hover,
+.private-gallery-categories button.is-active {
+  border-color: #181818;
+  background: #181818;
+  color: #fff;
+}
+
+.private-gallery-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: #141414;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.private-gallery-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.private-gallery-card:focus-visible,
+.private-gallery-categories button:focus-visible,
+.private-gallery-lightbox button:focus-visible {
+  outline: 2px solid var(--pg-accent, var(--gold));
+  outline-offset: 3px;
+}
+
+.private-gallery-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.42 / 1;
+  background: #e8e5df;
+}
+
+.private-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.private-gallery-card-media img.is-loading,
+.private-gallery-lightbox-visual > img.is-loading {
+  opacity: 0;
+}
+
+.private-gallery-card-media img.is-loaded,
+.private-gallery-lightbox-visual > img.is-loaded {
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.private-gallery-image-loading,
+.private-gallery-detail-loading {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #625c53;
+  font: 500 0.75rem var(--font-utility, Arial, sans-serif);
+}
+
+.private-gallery-image-loading {
+  inset: 0;
+  background: linear-gradient(110deg, #e8e5df 25%, #f5f3ef 45%, #e8e5df 65%);
+  background-size: 220% 100%;
+  animation: private-gallery-skeleton 1.2s ease-in-out infinite;
+}
+
+.private-gallery-detail-loading {
+  inset: 0;
+  flex-direction: column;
+  background: rgba(30, 29, 27, 0.72);
+  color: #fff;
+  visibility: hidden;
+  animation: private-gallery-loading-reveal 0s 400ms forwards;
+}
+
+.private-gallery-loading-spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  border: 2px solid rgba(138, 128, 112, 0.3);
+  border-top-color: #a77d3b;
+  border-radius: 50%;
+  animation: private-gallery-spin 700ms linear infinite;
+}
+
+.private-gallery-detail-loading .private-gallery-loading-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #d1aa62;
+}
+
+@keyframes private-gallery-loading-reveal {
+  to { visibility: visible; }
+}
+
+@keyframes private-gallery-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes private-gallery-skeleton {
+  to { background-position: -220% 0; }
+}
+
+.private-gallery-card-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+  min-height: 4.25rem;
+  padding: 0.55rem 0.6rem 0.6rem;
+  color: #191919;
+  font-family: var(--font-utility, Arial, sans-serif);
+  text-align: left;
+}
+
+.private-gallery-card-copy strong {
+  color: #141414;
+  font-family: var(--font-utility, Arial, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.private-gallery-card-copy > span {
+  color: #393939;
+  font-family: var(--font-utility, Arial, sans-serif);
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+
+.private-gallery-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.private-gallery-card-arrow {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5f4f2;
+  color: #161616;
+  font-size: 0.9rem;
+}
+
+.private-gallery-lightbox {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: clamp(5.5rem, 10svh, 7rem) clamp(1rem, 4vw, 3rem) clamp(1.5rem, 4svh, 3rem);
+  background: rgba(13, 13, 12, 0.94);
+  backdrop-filter: blur(7px);
+}
+
+.private-gallery-lightbox-panel {
+  --private-gallery-details-width: clamp(19rem, 22vw, 24rem);
+  /* Use the full screen height on large monitors too (was capped at 54rem). */
+  --private-gallery-viewer-height: min(72rem, calc(100svh - clamp(5.5rem, 10svh, 7rem) - clamp(1.5rem, 4svh, 3rem)));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--private-gallery-details-width);
+  /* Keep one viewport-sized frame while navigating between different photos. */
+  width: min(100%, 88rem);
+  height: var(--private-gallery-viewer-height);
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.3);
+}
+
+.private-gallery-lightbox-visual {
+  --private-gallery-thumbnail-height: 3.25rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  /* One row: the thumbnail bar floats over the bottom of the photo. */
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  background: #1e1d1b;
+  /* Lets the photo box size itself against the frame (cqw / cqh). */
+  container-type: size;
+  /* Share of the photo that must stay visible: 1 = never crop (0.8 would allow 20%). */
+  --private-gallery-min-visible: 1;
+  /* The thumbnail bar floats, but the photo stays above it so nothing is hidden. */
+  --private-gallery-photo-area-height: calc(100cqh - var(--private-gallery-thumbnail-height));
+}
+
+/* The photo box matches the photo's shape inside the frame (minus the thumbnail bar),
+   so the whole photo shows. Lower --private-gallery-min-visible to allow some crop. */
+.private-gallery-lightbox-visual > img {
+  grid-area: 1 / 1;
+  place-self: center;
+  margin-bottom: var(--private-gallery-thumbnail-height);
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: min(
+    100cqw,
+    var(--private-gallery-photo-area-height) * var(--private-gallery-photo-ratio, 1.3333) /
+      var(--private-gallery-min-visible)
+  );
+  height: min(
+    var(--private-gallery-photo-area-height),
+    100cqw / var(--private-gallery-photo-ratio, 1.3333) / var(--private-gallery-min-visible)
+  );
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  touch-action: pan-y;
+}
+
+.private-gallery-lightbox-visual > img[hidden] {
+  display: none;
+}
+
+.private-gallery-lightbox-details {
+  align-self: stretch;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem);
+  color: #171717;
+}
+
+.private-gallery-lightbox-details h2 {
+  margin: 0 0 0.35rem;
+  color: #171717;
+  font: 600 clamp(1.4rem, 2vw, 1.8rem) / 1.2 var(--font-display, Georgia, serif);
+}
+
+.private-gallery-lightbox-details p {
+  margin: 0.75rem 0;
+  color: #353535;
+  font: 0.8rem / 1.55 var(--font-utility, Arial, sans-serif);
+}
+
+.private-gallery-lightbox-details h3 {
+  margin: 1rem 0 0.5rem;
+  color: #25221e;
+  font: 600 1rem / 1.35 var(--font-display, Georgia, serif);
+}
+
+.private-gallery-lightbox-details strong {
+  font-weight: 700;
+}
+
+.private-gallery-lightbox-details code {
+  padding: 0.08em 0.3em;
+  border-radius: 3px;
+  background: #f1efec;
+  font-family: ui-monospace, monospace;
+}
+
+.private-gallery-lightbox-details .private-gallery-lightbox-category {
+  margin: 0;
+  color: #8a8580;
+  font-size: 0.75rem;
+}
+
+.private-gallery-lightbox-details hr {
+  height: 1px;
+  margin: 0.9rem 0 1rem;
+  border: 0;
+  background: #e5e2de;
+}
+
+.private-gallery-lightbox button {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid rgba(20, 20, 20, 0.1);
+  border-radius: 50%;
+  background: rgba(244, 239, 229, 0.95);
+  color: #171510;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.private-gallery-lightbox-close {
+  position: absolute;
+  z-index: 2;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50%;
+  background: transparent !important;
+  color: #171717 !important;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.private-gallery-lightbox-close:hover,
+.private-gallery-lightbox-close:focus-visible {
+  background: rgba(23, 23, 23, 0.07) !important;
+}
+
+.private-gallery-lightbox-close svg {
+  display: block;
+}
+
+.private-gallery-photo-toolbar {
+  grid-area: 1 / 1;
+  align-self: end;
+  height: var(--private-gallery-thumbnail-height);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  gap: 0.5rem;
+  padding-right: 0.65rem;
+  background: transparent;
+}
+
+.private-gallery-thumbnails {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  overflow-x: auto;
+  background: transparent;
+}
+
+.private-gallery-lightbox .private-gallery-thumbnails button {
+  width: 2.75rem;
+  height: 2rem;
+  padding: 0;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 5px;
+  background: #292929;
+  /* The bar has no background, so a soft shadow keeps thumbnails readable on light photos. */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.private-gallery-thumbnails button.is-active {
+  border: 2px solid #c7a56a;
+}
+
+.private-gallery-thumbnails img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  .private-gallery-page--open {
+    padding: 6.8rem 2.8vw 3.5rem;
+  }
+
+  .private-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .private-gallery-lightbox-panel {
+    --private-gallery-details-width: clamp(16rem, 28vw, 19rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .private-gallery-page--gate {
+    padding-top: 5.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .private-gallery-page--open {
+    min-height: 0;
+    padding: 6.5rem 1rem 2.75rem;
+  }
+
+  .private-gallery-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .private-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .private-gallery-header-row {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .private-gallery-header-row h1 {
+    font-size: clamp(2.2rem, 9vw, 3.2rem);
+  }
+
+  .private-gallery-header-intro {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .private-gallery-categories {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .private-gallery-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .private-gallery-categories button {
+    flex: 0 0 auto;
+    min-height: 1.85rem;
+    padding: 0.38rem 0.72rem;
+    font-size: 0.62rem;
+  }
+
+  .private-gallery-grid img {
+    aspect-ratio: 1.55 / 1;
+  }
+
+  .private-gallery-card-copy {
+    min-height: 3.6rem;
+    padding: 0.48rem 0.58rem 0.55rem;
+  }
+
+  .private-gallery-card-copy strong {
+    font-size: 0.74rem;
+  }
+
+  .private-gallery-card-copy > span {
+    font-size: 0.62rem;
+  }
+
+  .private-gallery-lightbox {
+    display: block;
+    padding: 0;
+    backdrop-filter: none;
+  }
+
+  .private-gallery-lightbox-panel {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
+    max-height: 100dvh;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .private-gallery-lightbox-visual {
+    flex: 0 0 auto;
+    min-height: 0;
+    /* Tall enough for a 2:3 portrait at full width (150vw),
+       but never taller than most of the screen. */
+    height: clamp(
+      20rem,
+      min(84svh, 150vw + var(--private-gallery-thumbnail-height)),
+      56rem
+    );
+  }
+
+  .private-gallery-lightbox-details {
+    flex: 0 0 auto;
+    overflow: visible;
+    padding: 1rem 1.2rem 1.4rem;
+  }
+
+  .private-gallery-lightbox-details h2,
+  .private-gallery-lightbox-details > p {
+    text-align: left;
+  }
+
+  .private-gallery-lightbox-close {
+    position: fixed;
+    top: max(0.6rem, env(safe-area-inset-top, 0px));
+    right: max(0.6rem, env(safe-area-inset-right, 0px));
+    /* Sits on the photo: a small dark glass button instead of a bright white disc. */
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: rgba(18, 18, 17, 0.55) !important;
+    color: #fff !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .private-gallery-lightbox-close:hover,
+  .private-gallery-lightbox-close:focus-visible {
+    background: rgba(18, 18, 17, 0.75) !important;
+  }
+}
+
+@media (max-height: 820px) {
+  .private-gallery-page--gate {
+    padding-top: 5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .private-gallery-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .private-gallery-header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .private-gallery-gate {
+    padding: 1.35rem 1.65rem;
+  }
+
+  .private-gallery-gate h2 {
+    font-size: clamp(1.8rem, 4vw, 2.35rem);
+  }
+
+  .private-gallery-intro {
+    margin: 0.7rem auto 1.1rem;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .private-gallery-gate form {
+    gap: 0.6rem;
+  }
+
+  .private-gallery-gate input,
+  .private-gallery-gate button {
+    min-height: 46px;
+  }
+}
