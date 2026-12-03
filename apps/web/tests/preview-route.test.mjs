@@ -44,3 +44,27 @@ test("preview requires the configured secret", async () => {
   assert.equal(response.status, 401);
   assert.equal(route.enabled(), 0);
 });
+
+test("exiting preview accepts the public origin behind Railway and redirects there", async () => {
+  let disabled = 0;
+  const { POST } = loadTs("../src/app/api/preview/exit/route.ts", {
+    mocks: { "next/headers": { draftMode: async () => ({ disable: () => disabled++ }) } },
+  });
+  const headers = {
+    origin: "https://bottmonument.com",
+    "x-forwarded-host": "bottmonument.com",
+    "x-forwarded-proto": "https",
+  };
+  const response = await POST(new Request("http://localhost:8080/api/preview/exit", {
+    method: "POST", headers,
+  }));
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get("location"), "/");
+  assert.equal(disabled, 1);
+
+  const denied = await POST(new Request("http://localhost:8080/api/preview/exit", {
+    method: "POST", headers: { ...headers, origin: "https://example.com" },
+  }));
+  assert.equal(denied.status, 403);
+  assert.equal(disabled, 1);
+});

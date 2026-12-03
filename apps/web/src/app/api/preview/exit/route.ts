@@ -1,9 +1,15 @@
 import { draftMode } from "next/headers";
 import { NextResponse } from "next/server";
 export async function POST(request: Request) {
-  const url = new URL(request.url),
-    origin = request.headers.get("origin");
-  if (origin && origin !== url.origin) return new Response("Invalid origin", { status: 403 });
+  const url = new URL(request.url);
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  const protocol = request.headers.get("x-forwarded-proto") || url.protocol.replace(":", "");
+  const publicOrigin = host ? `${protocol}://${host}` : url.origin;
+  if (origin && origin !== publicOrigin) return new Response("Invalid origin", { status: 403 });
   (await draftMode()).disable();
-  return NextResponse.redirect(new URL("/", url.origin), 303);
+  return new NextResponse(null, {
+    status: 303,
+    headers: { Location: "/", "Cache-Control": "no-store" },
+  });
 }
