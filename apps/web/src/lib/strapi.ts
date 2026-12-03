@@ -52,6 +52,7 @@ export type SectionContent = {
   quote: string | null;
   highlightedText?: string | null;
   titleSize?: number | null;
+  highlightedTextSize?: number | null;
   signature: string | null;
   signatureImage?: StrapiMedia | null;
   personName: string | null;
