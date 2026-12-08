@@ -57,6 +57,9 @@ export function Founder({ section }: FounderProps) {
               </p>
               <h2 id="founder-title" className="press-page-title">
                 <span className="press-page-title-line">{firstLine}</span>
+                {/* Real space between the lines: without it Google and screen readers
+                    read "Name" + "in" as "Namein". The lines are blocks, so it isn't visible. */}
+                {secondLine ? " " : null}
                 {secondLine ? (
                   <span className="press-page-title-line press-page-title-line--accent">
                     {prefix}
