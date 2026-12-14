@@ -1,14 +1,10 @@
 import { createHash, randomBytes } from "node:crypto";
+import { adminNotification, createReviewToken, escapeHtml, reviewUrl } from "../../utils/review";
 
 type AccessEvent = {
   result: { id: number; name: string; email: string; documentId: string; submissionLocale?: string };
   params?: { data?: Record<string, unknown> };
 };
-
-function escapeHtml(value: string) {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
 
 export default {
   async afterCreate(event: AccessEvent) {
@@ -24,14 +20,21 @@ export default {
       return;
     }
 
-    const text = `A private gallery access request was submitted.\n\nName: ${access.name}\nEmail: ${access.email}\n\nReview it in the Gallery Access collection in Strapi.\nEntry: ${access.documentId}`;
+    // Secret link so the owner can approve or decline from the email without logging in.
+    const review = createReviewToken();
+    await strapi.db.query("api::gallery-access.gallery-access").update({
+      where: { id: access.id },
+      data: { reviewTokenHash: review.tokenHash, reviewTokenExpiresAt: review.expiresAt },
+    });
+    const cmsUrl = String(strapi.config.get("server.url") || process.env.PUBLIC_URL || "http://localhost:1337");
+    const message = adminNotification(access, reviewUrl(cmsUrl, review.token));
     try {
       await strapi.plugin("email").service("email").send({
         to: recipient,
         replyTo: access.email,
-        subject: "New private gallery access request - Bott Monument",
-        text,
-        html: `<pre>${escapeHtml(text)}</pre>`,
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
       });
       strapi.log.info(`Gallery access request ${access.documentId}: admin notification accepted by the email provider.`);
     } catch (error) {
@@ -64,7 +67,9 @@ export default {
     const tokenHash = createHash("sha256").update(token).digest("hex");
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     await strapi.db.query(uid).update({
-      where: { id: access.id }, data: { accessTokenHash: tokenHash, accessTokenExpiresAt: expiresAt },
+      // Approving (from Strapi or the review link) also clears an earlier decline.
+      where: { id: access.id },
+      data: { accessTokenHash: tokenHash, accessTokenExpiresAt: expiresAt, declinedAt: null, declineReason: null },
     });
     const requestedLocale = access.submissionLocale || "en";
     const locale = requestedLocale.toLowerCase().startsWith("pt") ? requestedLocale : "en";
