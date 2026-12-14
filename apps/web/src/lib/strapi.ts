@@ -29,6 +29,10 @@ export type GalleryAccess = {
   requestLabel: string | null;
   requestHref: string | null;
   dismissLabel: string | null;
+  privacyNote: string | null;
+  callNote: string | null;
+  callName: string | null;
+  callPhone: string | null;
 };
 
 export type ShowroomDetails = {

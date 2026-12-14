@@ -43,10 +43,14 @@ export interface GalleryAccess extends Struct.ComponentSchema {
     displayName: 'Gallery Access Dialog';
   };
   attributes: {
+    callName: Schema.Attribute.String;
+    callNote: Schema.Attribute.Text;
+    callPhone: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     dismissLabel: Schema.Attribute.String;
     emphasis: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
+    privacyNote: Schema.Attribute.Text;
     requestHref: Schema.Attribute.String;
     requestLabel: Schema.Attribute.String;
     title: Schema.Attribute.String;
