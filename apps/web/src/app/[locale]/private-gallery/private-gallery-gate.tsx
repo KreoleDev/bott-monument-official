@@ -72,6 +72,8 @@ function renderFormattedDescription(value: string) {
   });
 }
 
+const DETAIL_HISTORY_KEY = "privateGalleryDetail";
+
 const copy = {
   en: {
     eyebrow: "BOTT MONUMENT · PRIVATE GALLERY",
@@ -190,12 +192,35 @@ export function PrivateGalleryGate({
     });
   }
 
+  // Opening a detail adds a history entry, so the browser back button closes
+  // the dialog instead of leaving the gallery.
+  function openImage(index: number) {
+    setSelectedImage(index);
+    setSelectedPhoto(0);
+    if (!window.history.state?.[DETAIL_HISTORY_KEY]) {
+      window.history.pushState({ [DETAIL_HISTORY_KEY]: true }, "");
+    }
+  }
+
+  function closeImage() {
+    if (window.history.state?.[DETAIL_HISTORY_KEY]) window.history.back();
+    else setSelectedImage(null);
+  }
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (!window.history.state?.[DETAIL_HISTORY_KEY]) setSelectedImage(null);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   useEffect(() => {
     if (selectedImage === null) return;
     const savedOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedImage(null);
+      if (event.key === "Escape") closeImage();
       if (event.key === "ArrowLeft") {
         setSelectedPhoto((index) => (index + activePhotoCount - 1) % activePhotoCount);
       }
@@ -325,7 +350,7 @@ export function PrivateGalleryGate({
               )}
               <div className="private-gallery-grid">
                 {visibleImages.map((item, index) => (
-                  <button className="private-gallery-card" key={`${item.sortOrder}-${item.title}-${index}`} type="button" onClick={() => { setSelectedImage(index); setSelectedPhoto(0); }} aria-label={`${item.title}. ${item.category}`}>
+                  <button className="private-gallery-card" key={`${item.sortOrder}-${item.title}-${index}`} type="button" onClick={() => openImage(index)} aria-label={`${item.title}. ${item.category}`}>
                     <span className="private-gallery-card-media">
                       <Image
                         className={settledCardImages.has(item.images[0].url) ? "is-loaded" : "is-loading"}
@@ -356,12 +381,12 @@ export function PrivateGalleryGate({
                 ))}
               </div>
               {selectedImage !== null && visibleImages[selectedImage] && visibleImages[selectedImage].images[selectedPhoto] && typeof document !== "undefined" && createPortal(
-                <div className="private-gallery-lightbox" role="dialog" aria-modal="true" aria-label={visibleImages[selectedImage].title} onClick={() => setSelectedImage(null)}>
+                <div className="private-gallery-lightbox" role="dialog" aria-modal="true" aria-label={visibleImages[selectedImage].title} onClick={closeImage}>
                   <div
                     className="private-gallery-lightbox-panel"
                     onClick={(event) => event.stopPropagation()}
                   >
-                    <button className="private-gallery-lightbox-close" type="button" aria-label={text.close} onClick={() => setSelectedImage(null)}>
+                    <button className="private-gallery-lightbox-close" type="button" aria-label={text.close} onClick={closeImage}>
                       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
                         <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" fill="none" />
                       </svg>
