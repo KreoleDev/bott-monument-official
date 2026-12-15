@@ -90,7 +90,11 @@ emphasis
 description
 requestLabel
 requestHref
-dismissLabel }
+dismissLabel
+privacyNote
+callNote
+callName
+callPhone }
 backgroundColor
 textColor
 galleryItems_connection(pagination:{page:$relationPage,pageSize:100}) { nodes { documentId }  }

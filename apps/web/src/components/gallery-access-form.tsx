@@ -37,6 +37,8 @@ const copy = {
     dismiss: "Maybe later",
     error: "Could not send your request. Please try again.",
     security: "Security check",
+    privacy: "We never share your email address or phone number with anyone.",
+    call: "Call",
   },
   pt: {
     name: "Nome",
@@ -47,23 +49,41 @@ const copy = {
     dismiss: "Talvez depois",
     error: "Não foi possível enviar o pedido. Tenta novamente.",
     security: "Verificação de segurança",
+    privacy: "Nunca partilhamos o teu email nem o teu número de telefone com ninguém.",
+    call: "Ligar",
   },
 };
+
+// "(307) 840-1224" -> "tel:+3078401224"-style href: keep digits and a leading +.
+function phoneHref(phone: string) {
+  const trimmed = phone.trim();
+  const digits = trimmed.replace(/\D/g, "");
+  return digits ? `tel:${trimmed.startsWith("+") ? "+" : ""}${digits}` : null;
+}
 
 export function GalleryAccessForm({
   locale,
   submitLabel,
   dismissLabel,
+  privacyNote,
+  callNote,
+  callName,
+  callPhone,
   onClose,
   onSuccess,
 }: {
   locale: string;
   submitLabel?: string;
   dismissLabel?: string;
+  privacyNote?: string;
+  callNote?: string;
+  callName?: string;
+  callPhone?: string;
   onClose: () => void;
   onSuccess: () => void;
 }) {
   const text = locale.toLowerCase().startsWith("pt") ? copy.pt : copy.en;
+  const callHref = callPhone ? phoneHref(callPhone) : null;
   const [pending, setPending] = useState(false);
   const [captchaVerified, setCaptchaVerified] = useState(LOCAL_TURNSTILE_BYPASS);
   const [feedback, setFeedback] = useState("");
@@ -149,6 +169,24 @@ export function GalleryAccessForm({
             maxLength={254}
             required
           />
+          <p className="mag-access-privacy">{privacyNote || text.privacy}</p>
+          {callHref && (
+            <div className="mag-access-call">
+              {callNote && <p className="mag-access-call-note">{callNote}</p>}
+              <a className="mag-access-call-link" href={callHref}>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                  <path
+                    d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>
+                  {callName ? `${text.call} ${callName}: ` : ""}
+                  <strong>{callPhone}</strong>
+                </span>
+              </a>
+            </div>
+          )}
           <div className="mag-access-honeypot" aria-hidden="true">
             <label htmlFor="galleryAccessWebsite">Website</label>
             <input id="galleryAccessWebsite" name="website" tabIndex={-1} autoComplete="off" />

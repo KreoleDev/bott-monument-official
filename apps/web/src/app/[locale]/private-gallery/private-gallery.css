@@ -391,6 +391,16 @@
   animation: private-gallery-loading-reveal 0s 400ms forwards;
 }
 
+.private-gallery-restoring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 40vh;
+  color: var(--pg-muted, #746d61);
+  font-size: 0.95rem;
+}
+
 .private-gallery-loading-spinner {
   width: 1.1rem;
   height: 1.1rem;

@@ -229,6 +229,10 @@ export function GalleryCarousel({
                 locale={locale}
                 submitLabel={access.requestLabel || undefined}
                 dismissLabel={access.dismissLabel || undefined}
+                privacyNote={access.privacyNote || undefined}
+                callNote={access.callNote || undefined}
+                callName={access.callName || undefined}
+                callPhone={access.callPhone || undefined}
                 onClose={closeAccess}
                 onSuccess={showSuccess}
               />
