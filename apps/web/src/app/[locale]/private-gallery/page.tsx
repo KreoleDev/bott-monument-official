@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components";
 import { isLocaleCode } from "@/lib/locale";
 import { getHomeChrome, getPrivateGalleryPage, type PrivateGalleryContent } from "@/lib/pages";
+import { PRIVATE_GALLERY_COOKIE } from "@/lib/private-gallery-session";
 import { getStrapiMediaUrl, type SectionContent } from "@/lib/strapi";
 import { PrivateGalleryGate } from "./private-gallery-gate";
 import "./private-gallery.css";
@@ -48,7 +50,7 @@ export async function generateMetadata({ params }: PrivateGalleryPageProps): Pro
 }
 
 export default async function PrivateGalleryPage({ params, searchParams }: PrivateGalleryPageProps) {
-  const [{ locale }, query] = await Promise.all([params, searchParams]);
+  const [{ locale }, query, cookieStore] = await Promise.all([params, searchParams, cookies()]);
   if (!isLocaleCode(locale)) notFound();
   const [galleryPage, home] = await Promise.all([
     getPrivateGalleryPage(false, locale),
@@ -81,6 +83,7 @@ export default async function PrivateGalleryPage({ params, searchParams }: Priva
         <PrivateGalleryGate
           locale={locale}
           token={token}
+          remembered={!token && cookieStore.has(PRIVATE_GALLERY_COOKIE)}
           copyOverrides={galleryContent}
         />
       </div>

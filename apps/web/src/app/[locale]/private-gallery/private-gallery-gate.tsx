@@ -120,10 +120,13 @@ const copy = {
 export function PrivateGalleryGate({
   locale,
   token,
+  remembered = false,
   copyOverrides,
 }: {
   locale: string;
   token?: string;
+  /** The visitor signed in before (saved cookie): reopen the gallery without the form. */
+  remembered?: boolean;
   copyOverrides?: GalleryCopy | null;
 }) {
   const fallback = locale.toLowerCase().startsWith("pt") ? copy.pt : copy.en;
@@ -150,6 +153,8 @@ export function PrivateGalleryGate({
   const [images, setImages] = useState<PrivateImage[] | null>(null);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
+  // While a remembered session is being checked, show "checking" instead of the email form.
+  const [restoring, setRestoring] = useState(remembered);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState(0);
@@ -205,6 +210,30 @@ export function PrivateGalleryGate({
     };
   }, [selectedImage, activePhotoCount]);
 
+  useEffect(() => {
+    if (!remembered) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await fetch("/api/private-gallery/access", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ remembered: true }),
+        });
+        if (!response.ok || cancelled) return;
+        const result = (await response.json()) as { images?: PrivateImage[] };
+        if (!cancelled) setImages(Array.isArray(result.images) ? result.images : []);
+      } catch {
+        // Fall back to the email form.
+      } finally {
+        if (!cancelled) setRestoring(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [remembered]);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -246,7 +275,12 @@ export function PrivateGalleryGate({
         </div>
       </header>
 
-      {images === null ? (
+      {images === null && restoring ? (
+        <section className="private-gallery-restoring" aria-live="polite">
+          <span className="private-gallery-loading-spinner" aria-hidden="true" />
+          <span>{text.checking}</span>
+        </section>
+      ) : images === null ? (
         <section className="private-gallery-gate" aria-labelledby="private-gallery-gate-title">
           <p className="private-gallery-gate-kicker">
             {text.accessEyebrow}

@@ -1,3 +1,11 @@
+import { cookies } from "next/headers";
+import {
+  PRIVATE_GALLERY_COOKIE,
+  PRIVATE_GALLERY_SESSION_SECONDS,
+  parseGallerySession,
+  serializeGallerySession,
+} from "@/lib/private-gallery-session";
+
 type PrivateImage = {
   title: string;
   caption: string;
@@ -20,10 +28,14 @@ export async function POST(request: Request) {
   if (origin && !allowedOrigins(request).has(origin))
     return Response.json({ error: "Gallery not found" }, { status: 404 });
 
+  const cookieStore = await cookies();
   try {
-    const body = (await request.json()) as { email?: unknown; token?: unknown };
-    const email = typeof body.email === "string" ? body.email.trim() : "";
-    const token = body.token;
+    const body = (await request.json().catch(() => ({}))) as { email?: unknown; token?: unknown; remembered?: unknown };
+    // A reload sends { remembered: true }: use the access saved after the visitor's last sign-in.
+    const saved = body.remembered === true ? parseGallerySession(cookieStore.get(PRIVATE_GALLERY_COOKIE)?.value) : null;
+    if (body.remembered === true && !saved) return Response.json({ error: "Gallery not found" }, { status: 404 });
+    const email = saved ? saved.email : typeof body.email === "string" ? body.email.trim() : "";
+    const token = saved ? saved.token : body.token;
     if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       email.length > 254 ||
@@ -41,7 +53,11 @@ export async function POST(request: Request) {
       cache: "no-store",
       signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok) return Response.json({ error: "Gallery not found" }, { status: 404 });
+    if (!response.ok) {
+      // Access was turned off or expired: forget it so the email form shows again.
+      if (saved) cookieStore.delete(PRIVATE_GALLERY_COOKIE);
+      return Response.json({ error: "Gallery not found" }, { status: 404 });
+    }
 
     const result = (await response.json()) as {
       images?: Array<PrivateImage | (Omit<PrivateImage, "images"> & { image?: PrivateImage["images"][number] })>;
@@ -65,6 +81,14 @@ export async function POST(request: Request) {
         })
       : [];
 
+    // Remember this visitor so reloads and back/forward keep the gallery open.
+    cookieStore.set(PRIVATE_GALLERY_COOKIE, serializeGallerySession({ email, token: typeof token === "string" ? token : undefined }), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: new URL(request.url).protocol === "https:" || request.headers.get("x-forwarded-proto") === "https",
+      path: "/",
+      maxAge: PRIVATE_GALLERY_SESSION_SECONDS,
+    });
     return Response.json({ images }, { headers: { "Cache-Control": "private, no-store" } });
   } catch {
     return Response.json({ error: "Gallery unavailable" }, { status: 503 });
