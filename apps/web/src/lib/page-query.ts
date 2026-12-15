@@ -1,9 +1,9 @@
 export const HOME_PAGE_QUERY = `
 query Page($slug: String!, $status: PublicationStatus!, $relationPage: Int!, $locale: I18NLocaleCode!) {
  pages(filters:{slug:{eq:$slug}},locale:$locale,status:$status,pagination:{limit:1}) {
- header { siteName logo { url alternativeText } links { id label href } }
+ header { siteName logo { url alternativeText updatedAt } links { id label href } }
  documentId title locale localizations { locale }
- seo { metaTitle metaDescription metaImage { url alternativeText } }
+ seo { metaTitle metaDescription metaImage { url alternativeText updatedAt } }
 
 hero {
 id
@@ -18,8 +18,8 @@ buttonLabel
 buttonHref
 backgroundColor
 textColor
-image { url alternativeText }
-video { url alternativeText }
+image { url alternativeText updatedAt }
+video { url alternativeText updatedAt }
 }
 footer { brand copyright tagline taglineEmphasis facebookUrl instagramUrl youtubeUrl }
  privateGallery {
@@ -72,7 +72,7 @@ signature
 signatureImage { url alternativeText width height hash updatedAt }
 personName
 personRole
-image { url alternativeText }
+image { url alternativeText updatedAt }
 backgroundColor
 textColor
 }
@@ -126,7 +126,7 @@ visible
 eyebrow
 title
 description
-image { url alternativeText }
+image { url alternativeText updatedAt }
 showroom { id
 visitTitle
 location
@@ -157,7 +157,7 @@ export const PRIVATE_GALLERY_PAGE_QUERY = `
 query PrivateGalleryPage($slug: String!, $status: PublicationStatus!, $locale: I18NLocaleCode!) {
  pages(filters: { slug: { eq: $slug } }, locale: $locale, status: $status, pagination: { limit: 1 }) {
   title
-  seo { metaTitle metaDescription metaImage { url alternativeText } }
+  seo { metaTitle metaDescription metaImage { url alternativeText updatedAt } }
   privateGallery {
    eyebrow title description accessCheckEyebrow accessCheckTitle emailLabel emailPlaceholder
    submitLabel checkingLabel accessDeniedMessage errorMessage emptyGalleryMessage
@@ -170,7 +170,7 @@ query PrivateGalleryPage($slug: String!, $status: PublicationStatus!, $locale: I
 export const HOME_CHROME_QUERY = `
 query HomeChrome($slug: String!, $status: PublicationStatus!, $locale: I18NLocaleCode!) {
  pages(filters: { slug: { eq: $slug } }, locale: $locale, status: $status, pagination: { limit: 1 }) {
-  header { siteName logo { url alternativeText } links { id label href } }
+  header { siteName logo { url alternativeText updatedAt } links { id label href } }
   footer { brand copyright tagline taglineEmphasis facebookUrl instagramUrl youtubeUrl }
  }
 }`;
