@@ -36,8 +36,8 @@ const copy = {
     send: "Send request",
     dismiss: "Maybe later",
     error: "Could not send your request. Please try again.",
-    security: "Security check",
-    privacy: "We never share your email address or phone number with anyone.",
+    privacy:
+      "Drew reviews each request personally and emails you a private link, usually within one business day. Your details stay with us, with no mailing lists and no sharing.",
     call: "Call",
   },
   pt: {
@@ -48,8 +48,8 @@ const copy = {
     send: "Enviar pedido",
     dismiss: "Talvez depois",
     error: "Não foi possível enviar o pedido. Tenta novamente.",
-    security: "Verificação de segurança",
-    privacy: "Nunca partilhamos o teu email nem o teu número de telefone com ninguém.",
+    privacy:
+      "O Drew analisa cada pedido pessoalmente e envia-te um link privado por email, normalmente num dia útil. Os teus dados ficam connosco: sem listas de email e sem partilha.",
     call: "Ligar",
   },
 };
@@ -193,7 +193,6 @@ export function GalleryAccessForm({
           </div>
           {TURNSTILE_SITE_KEY && (
             <div className="mag-access-security">
-              <span>{text.security}</span>
               <div ref={container} />
             </div>
           )}

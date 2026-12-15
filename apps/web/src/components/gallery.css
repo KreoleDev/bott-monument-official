@@ -162,8 +162,7 @@
   border: 0;
 }
 
-.mag-access-form label,
-.mag-access-security > span {
+.mag-access-form label {
   font-family: var(--font-utility);
   font-size: 0.68rem;
   font-weight: 600;
