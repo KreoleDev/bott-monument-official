@@ -42,10 +42,14 @@ export type ShowroomDetails = {
   location: string | null;
   appointment: string | null;
   hours: string | null;
-  titleColor?: string | null;
-  titleSize?: ShowroomTextSize | null;
-  detailsColor?: string | null;
-  detailsSize?: ShowroomTextSize | null;
+  visitTitleColor?: string | null;
+  visitTitleSize?: ShowroomTextSize | null;
+  locationColor?: string | null;
+  locationSize?: ShowroomTextSize | null;
+  appointmentColor?: string | null;
+  appointmentSize?: ShowroomTextSize | null;
+  hoursColor?: string | null;
+  hoursSize?: ShowroomTextSize | null;
   statistics: { id: string; value: string; label: string }[];
 };
 

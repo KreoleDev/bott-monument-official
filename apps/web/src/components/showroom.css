@@ -44,7 +44,8 @@
 
 .showroom-location {
   margin: 0;
-  font-size: calc(clamp(0.96rem, 1.12vw, 1.18rem) * var(--showroom-details-scale, 1));
+  color: var(--showroom-location-color, inherit);
+  font-size: calc(clamp(0.96rem, 1.12vw, 1.18rem) * var(--showroom-location-scale, 1));
   line-height: 1.35;
 }
 
@@ -58,9 +59,8 @@
   grid-template-columns: 26px minmax(0, 1fr);
   align-items: start;
   gap: 0.68rem;
-  color: var(--showroom-details-color, inherit);
   font-family: var(--font-display);
-  font-size: calc(clamp(0.9rem, 1vw, 1.12rem) * var(--showroom-details-scale, 1));
+  font-size: clamp(0.9rem, 1vw, 1.12rem);
   line-height: 1.35;
 }
 
@@ -68,11 +68,34 @@
   display: block;
 }
 
+.showroom-appointment {
+  color: var(--showroom-appointment-color, inherit);
+  font-size: calc(1em * var(--showroom-appointment-scale, 1));
+}
+
+.showroom-hours {
+  color: var(--showroom-hours-color, inherit);
+  font-size: calc(1em * var(--showroom-hours-scale, 1));
+}
+
 .showroom-icon {
   display: block;
   width: 24px;
   height: 24px;
   color: var(--palette-showroom-accent-color, #d5a43c);
+}
+
+/* Each icon follows the color chosen for its line in Strapi, else stays gold. */
+.showroom-icon-location {
+  color: var(--showroom-location-color, var(--palette-showroom-accent-color, #d5a43c));
+}
+
+.showroom-icon-calendar {
+  color: var(--showroom-appointment-color, var(--palette-showroom-accent-color, #d5a43c));
+}
+
+.showroom-icon-clock {
+  color: var(--showroom-hours-color, var(--palette-showroom-accent-color, #d5a43c));
 }
 
 .showroom-icon svg {
@@ -146,9 +169,12 @@
     white-space: normal;
   }
 
-  .showroom-location,
   .showroom-detail {
-    font-size: calc(clamp(0.7rem, 1.65vw, 1.1rem) * var(--showroom-details-scale, 1));
+    font-size: clamp(0.7rem, 1.65vw, 1.1rem);
+  }
+
+  .showroom-location {
+    font-size: calc(clamp(0.7rem, 1.65vw, 1.1rem) * var(--showroom-location-scale, 1));
   }
 
   .showroom-detail {
