@@ -357,9 +357,19 @@ export interface ShowroomDetails extends Struct.ComponentSchema {
   };
   attributes: {
     appointment: Schema.Attribute.String;
+    detailsColor: Schema.Attribute.String;
+    detailsSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
     hours: Schema.Attribute.Text;
     location: Schema.Attribute.String;
     statistics: Schema.Attribute.Component<'shared.stat', true>;
+    titleColor: Schema.Attribute.String;
+    titleSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
     visitTitle: Schema.Attribute.String;
   };
 }

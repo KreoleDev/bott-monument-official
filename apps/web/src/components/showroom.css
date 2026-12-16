@@ -34,8 +34,9 @@
 
 .showroom-visit-title {
   margin: 0 0 0.55rem;
+  color: var(--showroom-title-color, inherit);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 2.85vw, 3.15rem);
+  font-size: calc(clamp(2rem, 2.85vw, 3.15rem) * var(--showroom-title-scale, 1));
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -43,7 +44,7 @@
 
 .showroom-location {
   margin: 0;
-  font-size: clamp(0.96rem, 1.12vw, 1.18rem);
+  font-size: calc(clamp(0.96rem, 1.12vw, 1.18rem) * var(--showroom-details-scale, 1));
   line-height: 1.35;
 }
 
@@ -57,8 +58,9 @@
   grid-template-columns: 26px minmax(0, 1fr);
   align-items: start;
   gap: 0.68rem;
+  color: var(--showroom-details-color, inherit);
   font-family: var(--font-display);
-  font-size: clamp(0.9rem, 1vw, 1.12rem);
+  font-size: calc(clamp(0.9rem, 1vw, 1.12rem) * var(--showroom-details-scale, 1));
   line-height: 1.35;
 }
 
@@ -139,14 +141,14 @@
   }
 
   .showroom-visit-title {
-    font-size: clamp(1.1rem, 4.5vw, 2.8rem);
+    font-size: calc(clamp(1.1rem, 4.5vw, 2.8rem) * var(--showroom-title-scale, 1));
     margin-bottom: 0.35rem;
     white-space: normal;
   }
 
   .showroom-location,
   .showroom-detail {
-    font-size: clamp(0.7rem, 1.65vw, 1.1rem);
+    font-size: calc(clamp(0.7rem, 1.65vw, 1.1rem) * var(--showroom-details-scale, 1));
   }
 
   .showroom-detail {
