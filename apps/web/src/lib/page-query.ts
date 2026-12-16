@@ -132,10 +132,14 @@ visitTitle
 location
 appointment
 hours
-titleColor
-titleSize
-detailsColor
-detailsSize
+visitTitleColor
+visitTitleSize
+locationColor
+locationSize
+appointmentColor
+appointmentSize
+hoursColor
+hoursSize
 statistics { id
 value
 label } }

@@ -21,7 +21,7 @@ function textScale(value?: string | null) {
 
 function DetailIcon({ kind }: { kind: "location" | "calendar" | "clock" }) {
   return (
-    <span className="showroom-icon" aria-hidden="true">
+    <span className={`showroom-icon showroom-icon-${kind}`} aria-hidden="true">
       <svg viewBox="0 0 24 24">
         {kind === "location" ? (
           <>
@@ -61,10 +61,14 @@ export function Showroom({
       : "#contact",
   );
   const textStyle = {
-    "--showroom-title-color": hexColor(details.titleColor),
-    "--showroom-title-scale": textScale(details.titleSize),
-    "--showroom-details-color": hexColor(details.detailsColor),
-    "--showroom-details-scale": textScale(details.detailsSize),
+    "--showroom-title-color": hexColor(details.visitTitleColor),
+    "--showroom-title-scale": textScale(details.visitTitleSize),
+    "--showroom-location-color": hexColor(details.locationColor),
+    "--showroom-location-scale": textScale(details.locationSize),
+    "--showroom-appointment-color": hexColor(details.appointmentColor),
+    "--showroom-appointment-scale": textScale(details.appointmentSize),
+    "--showroom-hours-color": hexColor(details.hoursColor),
+    "--showroom-hours-scale": textScale(details.hoursSize),
   } as CSSProperties;
   return (
     <section id="showroom" aria-labelledby="showroom-title" style={textStyle}>
@@ -87,13 +91,13 @@ export function Showroom({
               <div className="showroom-detail">
                 <DetailIcon kind="calendar" />
                 <div>
-                  <span className="showroom-detail-title">{details.appointment}</span>
+                  <span className="showroom-detail-title showroom-appointment">{details.appointment}</span>
                 </div>
               </div>
               <div className="showroom-detail">
                 <DetailIcon kind="clock" />
                 <div>
-                  <span className="showroom-detail-title">{details.hours}</span>
+                  <span className="showroom-detail-title showroom-hours">{details.hours}</span>
                 </div>
               </div>
             </div>

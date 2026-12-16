@@ -357,20 +357,30 @@ export interface ShowroomDetails extends Struct.ComponentSchema {
   };
   attributes: {
     appointment: Schema.Attribute.String;
-    detailsColor: Schema.Attribute.String;
-    detailsSize: Schema.Attribute.Enumeration<
+    appointmentColor: Schema.Attribute.String;
+    appointmentSize: Schema.Attribute.Enumeration<
       ['small', 'medium', 'large', 'xlarge']
     > &
       Schema.Attribute.DefaultTo<'medium'>;
     hours: Schema.Attribute.Text;
-    location: Schema.Attribute.String;
-    statistics: Schema.Attribute.Component<'shared.stat', true>;
-    titleColor: Schema.Attribute.String;
-    titleSize: Schema.Attribute.Enumeration<
+    hoursColor: Schema.Attribute.String;
+    hoursSize: Schema.Attribute.Enumeration<
       ['small', 'medium', 'large', 'xlarge']
     > &
       Schema.Attribute.DefaultTo<'medium'>;
+    location: Schema.Attribute.String;
+    locationColor: Schema.Attribute.String;
+    locationSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
+    statistics: Schema.Attribute.Component<'shared.stat', true>;
     visitTitle: Schema.Attribute.String;
+    visitTitleColor: Schema.Attribute.String;
+    visitTitleSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
   };
 }
 
