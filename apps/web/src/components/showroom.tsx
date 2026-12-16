@@ -1,7 +1,23 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { localizedHref } from "@/lib/locale";
-import { getStrapiMediaUrl, type SectionContent } from "@/lib/strapi";
+import { getStrapiMediaUrl, type SectionContent, type ShowroomTextSize } from "@/lib/strapi";
 import "./showroom.css";
+
+const TEXT_SCALE: Record<ShowroomTextSize, number> = {
+  small: 0.85,
+  medium: 1,
+  large: 1.2,
+  xlarge: 1.4,
+};
+
+function hexColor(value?: string | null) {
+  return value && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim()) ? value.trim() : undefined;
+}
+
+function textScale(value?: string | null) {
+  return value && value in TEXT_SCALE ? TEXT_SCALE[value as ShowroomTextSize] : undefined;
+}
 
 function DetailIcon({ kind }: { kind: "location" | "calendar" | "clock" }) {
   return (
@@ -44,8 +60,14 @@ export function Showroom({
       ? section.buttonHref
       : "#contact",
   );
+  const textStyle = {
+    "--showroom-title-color": hexColor(details.titleColor),
+    "--showroom-title-scale": textScale(details.titleSize),
+    "--showroom-details-color": hexColor(details.detailsColor),
+    "--showroom-details-scale": textScale(details.detailsSize),
+  } as CSSProperties;
   return (
-    <section id="showroom" aria-labelledby="showroom-title">
+    <section id="showroom" aria-labelledby="showroom-title" style={textStyle}>
       <Image
         className="showroom-bg"
         src={image}

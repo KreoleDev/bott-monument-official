@@ -35,11 +35,17 @@ export type GalleryAccess = {
   callPhone: string | null;
 };
 
+export type ShowroomTextSize = "small" | "medium" | "large" | "xlarge";
+
 export type ShowroomDetails = {
   visitTitle: string | null;
   location: string | null;
   appointment: string | null;
   hours: string | null;
+  titleColor?: string | null;
+  titleSize?: ShowroomTextSize | null;
+  detailsColor?: string | null;
+  detailsSize?: ShowroomTextSize | null;
   statistics: { id: string; value: string; label: string }[];
 };
 
