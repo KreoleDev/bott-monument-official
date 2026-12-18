@@ -20,7 +20,9 @@
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "showroom": {
       "type": "component",
@@ -32,6 +34,18 @@
     },
     "buttonHref": {
       "type": "string"
+    },
+    "textMoveHorizontal": {
+      "type": "integer",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    "textMoveVertical": {
+      "type": "integer",
+      "min": -10,
+      "max": 10,
+      "default": 0
     },
     "backgroundColor": {
       "type": "string"

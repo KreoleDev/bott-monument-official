@@ -307,6 +307,24 @@ export interface PagesShowroom extends Struct.ComponentSchema {
     image: Schema.Attribute.Media<'images'>;
     showroom: Schema.Attribute.Component<'showroom.details', false>;
     textColor: Schema.Attribute.String;
+    textMoveHorizontal: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 10;
+          min: -10;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    textMoveVertical: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 10;
+          min: -10;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
     title: Schema.Attribute.String;
     visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
