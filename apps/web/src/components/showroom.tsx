@@ -11,6 +11,12 @@ const TEXT_SCALE: Record<ShowroomTextSize, number> = {
   xlarge: 1.4,
 };
 
+/** Strapi move steps: -10..10, each step is 5% of the photo's width or height. */
+function moveSteps(value?: number | null) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value === 0) return undefined;
+  return Math.max(-10, Math.min(10, Math.round(value)));
+}
+
 function hexColor(value?: string | null) {
   return value && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim()) ? value.trim() : undefined;
 }
@@ -69,6 +75,8 @@ export function Showroom({
     "--showroom-appointment-scale": textScale(details.appointmentSize),
     "--showroom-hours-color": hexColor(details.hoursColor),
     "--showroom-hours-scale": textScale(details.hoursSize),
+    "--showroom-move-x": moveSteps(section.textMoveHorizontal),
+    "--showroom-move-y": moveSteps(section.textMoveVertical),
   } as CSSProperties;
   return (
     <section id="showroom" aria-labelledby="showroom-title" style={textStyle}>

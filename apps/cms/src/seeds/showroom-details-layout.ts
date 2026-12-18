@@ -24,6 +24,7 @@ type Configuration = {
 export async function seedShowroomDetailsLayout(strapi: Core.Strapi) {
   try {
     await applyLayout(strapi);
+    await applyMoveLabels(strapi);
   } catch (error) {
     strapi.log.warn(
       `Showroom details layout was not applied: ${error instanceof Error ? error.message : "Unknown error"}`,
@@ -75,4 +76,44 @@ async function applyLayout(strapi: Core.Strapi) {
     layouts: { ...configuration.layouts, edit },
   });
   await store.set({ key: LAYOUT_VERSION, value: true });
+}
+
+const MOVE_LABELS_VERSION = "showroom-move-labels-v1";
+
+/** Explain the text move settings on the Showroom section, once. */
+async function applyMoveLabels(strapi: Core.Strapi) {
+  const store = strapi.store({ type: "plugin", name: "bott-monument" });
+  if (await store.get({ key: MOVE_LABELS_VERSION })) return;
+
+  const service = strapi.plugin("content-manager").service("components");
+  const component = service.findComponent("pages.showroom");
+  if (!component) return;
+
+  const config = (await service.findConfiguration(component)) as Configuration & {
+    uid?: string;
+    category?: string;
+  };
+  const { uid: _uid, category: _category, ...configuration } = config;
+  void _uid;
+  void _category;
+
+  const labels = {
+    textMoveHorizontal: [
+      "Move text left / right",
+      "-10 to 10. Negative moves left, positive moves right. Each step is 5% of the photo width. 0 is the default.",
+    ],
+    textMoveVertical: [
+      "Move text up / down",
+      "-10 to 10. Negative moves up, positive moves down. Each step is 5% of the photo height. 0 is the default.",
+    ],
+  } as const;
+
+  const metadatas = { ...configuration.metadatas };
+  for (const [key, [label, description]] of Object.entries(labels)) {
+    const current = metadatas[key] ?? {};
+    metadatas[key] = { ...current, edit: { ...(current.edit ?? {}), label, description } };
+  }
+
+  await service.updateConfiguration(component, { ...configuration, metadatas });
+  await store.set({ key: MOVE_LABELS_VERSION, value: true });
 }

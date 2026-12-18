@@ -17,10 +17,11 @@
   height: auto;
 }
 
+/* Strapi can move the whole text block in 5% steps of the photo's size. */
 .showroom-lower {
   position: absolute;
-  top: 50%;
-  right: var(--showroom-copy-right);
+  top: calc(50% + var(--showroom-move-y, 0) * 5%);
+  right: calc(var(--showroom-copy-right) - var(--showroom-move-x, 0) * 5%);
   width: var(--showroom-copy-width);
   transform: translateY(-50%);
 }

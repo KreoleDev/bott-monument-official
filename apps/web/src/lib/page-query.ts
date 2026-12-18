@@ -145,6 +145,8 @@ value
 label } }
 buttonLabel
 buttonHref
+textMoveHorizontal
+textMoveVertical
 backgroundColor
 textColor
 }

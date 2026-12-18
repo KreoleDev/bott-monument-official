@@ -75,6 +75,8 @@ export type SectionContent = {
   textColor: string | null;
   buttonLabel: string | null;
   buttonHref: string | null;
+  textMoveHorizontal?: number | null;
+  textMoveVertical?: number | null;
   sortOrder: number | null;
   image: StrapiMedia | null;
   video: StrapiMedia | null;
