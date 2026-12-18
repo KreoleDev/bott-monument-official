@@ -4,19 +4,17 @@
   --showroom-copy-width: min(31vw, 31rem);
   --showroom-copy-right: clamp(3.4rem, 5.4vw, 7rem);
   position: relative;
-  height: calc(100svh - var(--showroom-header-height));
   overflow: hidden;
   background: var(--palette-showroom-background-color, #2d211a);
   color: var(--palette-showroom-text-color, #faf6f0);
   scroll-margin-top: var(--showroom-header-height);
 }
 
+/* Show the whole photo at its own proportions: never cropped or zoomed. */
 .showroom-bg {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
 }
 
 .showroom-lower {
@@ -150,17 +148,11 @@
   }
 }
 
-/* Phones and portrait tablets keep the complete landscape photo in view. */
+/* Phones and portrait tablets use a narrower text column over the photo. */
 @media (max-width: 700px), (min-width: 701px) and (max-width: 1366px) and (orientation: portrait) {
   #showroom {
     --showroom-copy-width: 45%;
     --showroom-copy-right: 4%;
-    height: auto;
-  }
-
-  .showroom-bg {
-    height: auto;
-    object-fit: contain;
   }
 
   .showroom-visit-title {
