@@ -6,14 +6,54 @@
     "pluralName": "gallery-accesses",
     "displayName": "Gallery Access"
   },
-  "options": { "draftAndPublish": false },
+  "options": {
+    "draftAndPublish": false
+  },
   "attributes": {
-    "name": { "type": "string", "required": true, "maxLength": 150 },
-    "email": { "type": "email", "required": true },
-    "submissionLocale": { "type": "string", "default": "en", "private": true },
-    "accessActive": { "type": "boolean", "default": false },
-    "accessNotificationSentAt": { "type": "datetime", "private": true },
-    "accessTokenHash": { "type": "string", "private": true },
-    "accessTokenExpiresAt": { "type": "datetime", "private": true }
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 150
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "submissionLocale": {
+      "type": "string",
+      "default": "en",
+      "private": true
+    },
+    "accessActive": {
+      "type": "boolean",
+      "default": false
+    },
+    "accessNotificationSentAt": {
+      "type": "datetime",
+      "private": true
+    },
+    "accessTokenHash": {
+      "type": "string",
+      "private": true
+    },
+    "accessTokenExpiresAt": {
+      "type": "datetime",
+      "private": true
+    },
+    "declinedAt": {
+      "type": "datetime"
+    },
+    "declineReason": {
+      "type": "text",
+      "maxLength": 1000
+    },
+    "reviewTokenHash": {
+      "type": "string",
+      "private": true
+    },
+    "reviewTokenExpiresAt": {
+      "type": "datetime",
+      "private": true
+    }
   }
 }

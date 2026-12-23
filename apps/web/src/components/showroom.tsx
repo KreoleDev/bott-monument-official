@@ -1,11 +1,33 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { localizedHref } from "@/lib/locale";
-import { getStrapiMediaUrl, type SectionContent } from "@/lib/strapi";
+import { getStrapiMediaUrl, type SectionContent, type ShowroomTextSize } from "@/lib/strapi";
 import "./showroom.css";
+
+const TEXT_SCALE: Record<ShowroomTextSize, number> = {
+  small: 0.85,
+  medium: 1,
+  large: 1.2,
+  xlarge: 1.4,
+};
+
+/** Strapi move steps: -10..10, each step is 5% of the photo's width or height. */
+function moveSteps(value?: number | null) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value === 0) return undefined;
+  return Math.max(-10, Math.min(10, Math.round(value)));
+}
+
+function hexColor(value?: string | null) {
+  return value && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim()) ? value.trim() : undefined;
+}
+
+function textScale(value?: string | null) {
+  return value && value in TEXT_SCALE ? TEXT_SCALE[value as ShowroomTextSize] : undefined;
+}
 
 function DetailIcon({ kind }: { kind: "location" | "calendar" | "clock" }) {
   return (
-    <span className="showroom-icon" aria-hidden="true">
+    <span className={`showroom-icon showroom-icon-${kind}`} aria-hidden="true">
       <svg viewBox="0 0 24 24">
         {kind === "location" ? (
           <>
@@ -44,8 +66,20 @@ export function Showroom({
       ? section.buttonHref
       : "#contact",
   );
+  const textStyle = {
+    "--showroom-title-color": hexColor(details.visitTitleColor),
+    "--showroom-title-scale": textScale(details.visitTitleSize),
+    "--showroom-location-color": hexColor(details.locationColor),
+    "--showroom-location-scale": textScale(details.locationSize),
+    "--showroom-appointment-color": hexColor(details.appointmentColor),
+    "--showroom-appointment-scale": textScale(details.appointmentSize),
+    "--showroom-hours-color": hexColor(details.hoursColor),
+    "--showroom-hours-scale": textScale(details.hoursSize),
+    "--showroom-move-x": moveSteps(section.textMoveHorizontal),
+    "--showroom-move-y": moveSteps(section.textMoveVertical),
+  } as CSSProperties;
   return (
-    <section id="showroom" aria-labelledby="showroom-title">
+    <section id="showroom" aria-labelledby="showroom-title" style={textStyle}>
       <Image
         className="showroom-bg"
         src={image}
@@ -65,13 +99,13 @@ export function Showroom({
               <div className="showroom-detail">
                 <DetailIcon kind="calendar" />
                 <div>
-                  <span className="showroom-detail-title">{details.appointment}</span>
+                  <span className="showroom-detail-title showroom-appointment">{details.appointment}</span>
                 </div>
               </div>
               <div className="showroom-detail">
                 <DetailIcon kind="clock" />
                 <div>
-                  <span className="showroom-detail-title">{details.hours}</span>
+                  <span className="showroom-detail-title showroom-hours">{details.hours}</span>
                 </div>
               </div>
             </div>

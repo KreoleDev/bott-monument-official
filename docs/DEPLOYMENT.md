@@ -53,7 +53,7 @@ Variables:
 | Variable | Value |
 | --- | --- |
 | `HOST` | `0.0.0.0` |
-| `PUBLIC_URL` | Public HTTPS URL of this service |
+| `PUBLIC_URL` | Public HTTPS URL of this service. The approve/decline link in private-gallery request emails is built from it |
 | `WEB_URL` | Public HTTPS URL of the Next.js service |
 | `CORS_ORIGINS` | The public site origin only |
 | `APP_KEYS` | Two new random keys, comma-separated |
@@ -131,7 +131,7 @@ The committed `handoff/` archive stays unused.
 - Strapi preview opens `/api/preview?secret=…&path=/{locale}` or `/{locale}/news`.
 - Webhook **Website content refresh**: `https://PUBLIC_SITE/api/revalidate`, header `x-revalidation-secret` equal to `REVALIDATION_SECRET`, events publish, unpublish, update and delete. Replace the local webhook URL. Do not copy the local secret.
 - Public pages revalidate after 60 seconds. The webhook marks them stale. Draft preview is uncached.
-- SMTP is required before launch, decided 2026-10-29. Use a sender on the client's domain. Until those credentials exist, admin email stays off. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `ADMIN_NOTIFICATION_TO`, and `ADMIN_NOTIFICATIONS_ENABLED=true`. Existing `INQUIRY_NOTIFICATION_TO` and `INQUIRY_NOTIFICATIONS_ENABLED` values are accepted as a fallback. A failed send does not undo the saved request. Visitors do not get an automatic inquiry reply. Turning Gallery Access active sends the visitor the seven-day link.
+- SMTP is required before launch, decided 2026-10-29. Use a sender on the client's domain. Until those credentials exist, admin email stays off. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `ADMIN_NOTIFICATION_TO`, and `ADMIN_NOTIFICATIONS_ENABLED=true`. Existing `INQUIRY_NOTIFICATION_TO` and `INQUIRY_NOTIFICATIONS_ENABLED` values are accepted as a fallback. A failed send does not undo the saved request. Visitors do not get an automatic inquiry reply. Turning Gallery Access active sends the visitor the seven-day link. Each private-gallery request email has a "Review request" button that opens an approve/decline page on the CMS with no login, valid for 14 days. Opening the page changes nothing (email link scanners open links); the owner must press Yes or No. Approve does the same as turning Access Active on. Decline records the date and an optional reason, and emails the visitor only if the owner ticks that box.
 
 ## 5. Launch checks
 
@@ -139,6 +139,7 @@ The committed `handoff/` archive stays unused.
 - CMS: `npm test`, `npx tsc --noEmit`, `npx tsc -p src/admin/tsconfig.json --noEmit`, `npm run build`.
 - On the live URLs: home in English, `/` language redirect, gallery images from the bucket, contact form stored as an Inquiry, preview banner and exit, publish then refresh, mobile layout, keyboard and reduced motion.
 - Receive the studio notice for a real inquiry and for a private-gallery request, and the visitor approval message with the seven-day link.
+- Open the review button in a private-gallery request email on a phone, approve one test request and decline another.
 - Replace the sample phone, commission availability, copyright year and placeholder testimonials before launch.
 - Re-test the Strapi 5.53 admin editor aliases when upgrading Strapi.
 

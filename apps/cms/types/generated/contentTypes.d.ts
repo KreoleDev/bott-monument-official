@@ -619,6 +619,11 @@ export interface ApiGalleryAccessGalleryAccess
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    declinedAt: Schema.Attribute.DateTime;
+    declineReason: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 1000;
+      }>;
     email: Schema.Attribute.Email & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -632,6 +637,8 @@ export interface ApiGalleryAccessGalleryAccess
         maxLength: 150;
       }>;
     publishedAt: Schema.Attribute.DateTime;
+    reviewTokenExpiresAt: Schema.Attribute.DateTime & Schema.Attribute.Private;
+    reviewTokenHash: Schema.Attribute.String & Schema.Attribute.Private;
     submissionLocale: Schema.Attribute.String &
       Schema.Attribute.Private &
       Schema.Attribute.DefaultTo<'en'>;

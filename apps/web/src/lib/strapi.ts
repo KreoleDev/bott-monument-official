@@ -29,13 +29,27 @@ export type GalleryAccess = {
   requestLabel: string | null;
   requestHref: string | null;
   dismissLabel: string | null;
+  privacyNote: string | null;
+  callNote: string | null;
+  callName: string | null;
+  callPhone: string | null;
 };
+
+export type ShowroomTextSize = "small" | "medium" | "large" | "xlarge";
 
 export type ShowroomDetails = {
   visitTitle: string | null;
   location: string | null;
   appointment: string | null;
   hours: string | null;
+  visitTitleColor?: string | null;
+  visitTitleSize?: ShowroomTextSize | null;
+  locationColor?: string | null;
+  locationSize?: ShowroomTextSize | null;
+  appointmentColor?: string | null;
+  appointmentSize?: ShowroomTextSize | null;
+  hoursColor?: string | null;
+  hoursSize?: ShowroomTextSize | null;
   statistics: { id: string; value: string; label: string }[];
 };
 
@@ -61,6 +75,8 @@ export type SectionContent = {
   textColor: string | null;
   buttonLabel: string | null;
   buttonHref: string | null;
+  textMoveHorizontal?: number | null;
+  textMoveVertical?: number | null;
   sortOrder: number | null;
   image: StrapiMedia | null;
   video: StrapiMedia | null;

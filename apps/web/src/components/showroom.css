@@ -4,25 +4,24 @@
   --showroom-copy-width: min(31vw, 31rem);
   --showroom-copy-right: clamp(3.4rem, 5.4vw, 7rem);
   position: relative;
-  height: calc(100svh - var(--showroom-header-height));
   overflow: hidden;
   background: var(--palette-showroom-background-color, #2d211a);
   color: var(--palette-showroom-text-color, #faf6f0);
   scroll-margin-top: var(--showroom-header-height);
 }
 
+/* Show the whole photo at its own proportions: never cropped or zoomed. */
 .showroom-bg {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
 }
 
+/* Strapi can move the whole text block in 5% steps of the photo's size. */
 .showroom-lower {
   position: absolute;
-  top: 50%;
-  right: var(--showroom-copy-right);
+  top: calc(50% + var(--showroom-move-y, 0) * 5%);
+  right: calc(var(--showroom-copy-right) - var(--showroom-move-x, 0) * 5%);
   width: var(--showroom-copy-width);
   transform: translateY(-50%);
 }
@@ -34,8 +33,9 @@
 
 .showroom-visit-title {
   margin: 0 0 0.55rem;
+  color: var(--showroom-title-color, inherit);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 2.85vw, 3.15rem);
+  font-size: calc(clamp(2rem, 2.85vw, 3.15rem) * var(--showroom-title-scale, 1));
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -43,7 +43,8 @@
 
 .showroom-location {
   margin: 0;
-  font-size: clamp(0.96rem, 1.12vw, 1.18rem);
+  color: var(--showroom-location-color, inherit);
+  font-size: calc(clamp(0.96rem, 1.12vw, 1.18rem) * var(--showroom-location-scale, 1));
   line-height: 1.35;
 }
 
@@ -66,11 +67,34 @@
   display: block;
 }
 
+.showroom-appointment {
+  color: var(--showroom-appointment-color, inherit);
+  font-size: calc(1em * var(--showroom-appointment-scale, 1));
+}
+
+.showroom-hours {
+  color: var(--showroom-hours-color, inherit);
+  font-size: calc(1em * var(--showroom-hours-scale, 1));
+}
+
 .showroom-icon {
   display: block;
   width: 24px;
   height: 24px;
   color: var(--palette-showroom-accent-color, #d5a43c);
+}
+
+/* Each icon follows the color chosen for its line in Strapi, else stays gold. */
+.showroom-icon-location {
+  color: var(--showroom-location-color, var(--palette-showroom-accent-color, #d5a43c));
+}
+
+.showroom-icon-calendar {
+  color: var(--showroom-appointment-color, var(--palette-showroom-accent-color, #d5a43c));
+}
+
+.showroom-icon-clock {
+  color: var(--showroom-hours-color, var(--palette-showroom-accent-color, #d5a43c));
 }
 
 .showroom-icon svg {
@@ -125,28 +149,25 @@
   }
 }
 
-/* Phones and portrait tablets keep the complete landscape photo in view. */
+/* Phones and portrait tablets use a narrower text column over the photo. */
 @media (max-width: 700px), (min-width: 701px) and (max-width: 1366px) and (orientation: portrait) {
   #showroom {
     --showroom-copy-width: 45%;
     --showroom-copy-right: 4%;
-    height: auto;
-  }
-
-  .showroom-bg {
-    height: auto;
-    object-fit: contain;
   }
 
   .showroom-visit-title {
-    font-size: clamp(1.1rem, 4.5vw, 2.8rem);
+    font-size: calc(clamp(1.1rem, 4.5vw, 2.8rem) * var(--showroom-title-scale, 1));
     margin-bottom: 0.35rem;
     white-space: normal;
   }
 
-  .showroom-location,
   .showroom-detail {
     font-size: clamp(0.7rem, 1.65vw, 1.1rem);
+  }
+
+  .showroom-location {
+    font-size: calc(clamp(0.7rem, 1.65vw, 1.1rem) * var(--showroom-location-scale, 1));
   }
 
   .showroom-detail {

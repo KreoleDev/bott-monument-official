@@ -1,4 +1,3 @@
-import { unstable_cache } from "next/cache";
 import { createHash } from "node:crypto";
 
 const state = globalThis as typeof globalThis & { cmsLastGood?: Map<string, unknown> };
@@ -7,7 +6,11 @@ export function clearCmsMemory() {
   lastGood.clear();
 }
 
-/** Cache only successful, complete public reads. An intentional empty result replaces old content. */
+/**
+ * Read CMS content fresh on every request, so Strapi edits show immediately.
+ * The last successful public result is kept only as a fallback for when Strapi
+ * is unreachable. An intentional empty result replaces old content.
+ */
 export async function cmsRead<T>(
   key: string,
   loader: () => Promise<T>,
@@ -19,10 +22,7 @@ export async function cmsRead<T>(
     .digest("hex");
   const cacheKey = `${scope}:${key}`;
   try {
-    const value =
-      preview || process.env.NODE_ENV !== "production"
-        ? await loader()
-        : await unstable_cache(loader, [cacheKey], { revalidate: 60, tags: ["cms"] })();
+    const value = await loader();
     if (!preview) lastGood.set(cacheKey, value);
     return value;
   } catch (error) {

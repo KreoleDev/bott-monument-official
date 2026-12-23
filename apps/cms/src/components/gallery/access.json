@@ -24,6 +24,18 @@
     },
     "dismissLabel": {
       "type": "string"
+    },
+    "privacyNote": {
+      "type": "text"
+    },
+    "callNote": {
+      "type": "text"
+    },
+    "callName": {
+      "type": "string"
+    },
+    "callPhone": {
+      "type": "string"
     }
   }
 }

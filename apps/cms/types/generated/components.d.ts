@@ -43,10 +43,14 @@ export interface GalleryAccess extends Struct.ComponentSchema {
     displayName: 'Gallery Access Dialog';
   };
   attributes: {
+    callName: Schema.Attribute.String;
+    callNote: Schema.Attribute.Text;
+    callPhone: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     dismissLabel: Schema.Attribute.String;
     emphasis: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
+    privacyNote: Schema.Attribute.Text;
     requestHref: Schema.Attribute.String;
     requestLabel: Schema.Attribute.String;
     title: Schema.Attribute.String;
@@ -173,11 +177,27 @@ export interface PagesHero extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     eyebrow: Schema.Attribute.String;
     highlightedText: Schema.Attribute.Text;
-    highlightedTextSize: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
+    highlightedTextSize: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 150;
+          min: 50;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<100>;
     image: Schema.Attribute.Media<'images'>;
     textColor: Schema.Attribute.String;
     title: Schema.Attribute.Text;
-    titleSize: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
+    titleSize: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 150;
+          min: 50;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<100>;
     video: Schema.Attribute.Media<'videos'>;
     visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
@@ -287,6 +307,24 @@ export interface PagesShowroom extends Struct.ComponentSchema {
     image: Schema.Attribute.Media<'images'>;
     showroom: Schema.Attribute.Component<'showroom.details', false>;
     textColor: Schema.Attribute.String;
+    textMoveHorizontal: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 10;
+          min: -10;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    textMoveVertical: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 10;
+          min: -10;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
     title: Schema.Attribute.String;
     visible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
@@ -337,10 +375,30 @@ export interface ShowroomDetails extends Struct.ComponentSchema {
   };
   attributes: {
     appointment: Schema.Attribute.String;
+    appointmentColor: Schema.Attribute.String;
+    appointmentSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
     hours: Schema.Attribute.Text;
+    hoursColor: Schema.Attribute.String;
+    hoursSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
     location: Schema.Attribute.String;
+    locationColor: Schema.Attribute.String;
+    locationSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
     statistics: Schema.Attribute.Component<'shared.stat', true>;
     visitTitle: Schema.Attribute.String;
+    visitTitleColor: Schema.Attribute.String;
+    visitTitleSize: Schema.Attribute.Enumeration<
+      ['small', 'medium', 'large', 'xlarge']
+    > &
+      Schema.Attribute.DefaultTo<'medium'>;
   };
 }
 
