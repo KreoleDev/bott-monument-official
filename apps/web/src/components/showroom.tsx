@@ -21,6 +21,17 @@ function hexColor(value?: string | null) {
   return value && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim()) ? value.trim() : undefined;
 }
 
+/** Hex color plus a 0..100 opacity (85 when empty) as an rgba() value. */
+function backgroundColor(value?: string | null, opacity?: number | null) {
+  const hex = hexColor(value)?.slice(1);
+  if (!hex) return undefined;
+  const full = hex.length === 3 ? [...hex].map((digit) => digit + digit).join("") : hex;
+  const [red, green, blue] = [0, 2, 4].map((start) => parseInt(full.slice(start, start + 2), 16));
+  const percent =
+    typeof opacity === "number" && Number.isFinite(opacity) ? Math.max(0, Math.min(100, opacity)) : 85;
+  return `rgba(${red}, ${green}, ${blue}, ${percent / 100})`;
+}
+
 function textScale(value?: string | null) {
   return value && value in TEXT_SCALE ? TEXT_SCALE[value as ShowroomTextSize] : undefined;
 }
@@ -66,6 +77,10 @@ export function Showroom({
       ? section.buttonHref
       : "#contact",
   );
+  const detailsBackground = backgroundColor(
+    details.detailsBackgroundColor,
+    details.detailsBackgroundOpacity,
+  );
   const textStyle = {
     "--showroom-title-color": hexColor(details.visitTitleColor),
     "--showroom-title-scale": textScale(details.visitTitleSize),
@@ -75,6 +90,7 @@ export function Showroom({
     "--showroom-appointment-scale": textScale(details.appointmentSize),
     "--showroom-hours-color": hexColor(details.hoursColor),
     "--showroom-hours-scale": textScale(details.hoursSize),
+    "--showroom-details-background": detailsBackground,
     "--showroom-move-x": moveSteps(section.textMoveHorizontal),
     "--showroom-move-y": moveSteps(section.textMoveVertical),
   } as CSSProperties;
@@ -91,7 +107,7 @@ export function Showroom({
         <div className="showroom-lower-inner">
           <div className="showroom-visit-card">
             <h2 id="showroom-title" className="showroom-visit-title">{details.visitTitle}</h2>
-            <div className="showroom-details">
+            <div className={`showroom-details${detailsBackground ? " has-background" : ""}`}>
               <div className="showroom-detail">
                 <DetailIcon kind="location" />
                 <p className="showroom-location">{details.location}</p>

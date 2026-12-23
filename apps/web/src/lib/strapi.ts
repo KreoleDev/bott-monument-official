@@ -50,6 +50,8 @@ export type ShowroomDetails = {
   appointmentSize?: ShowroomTextSize | null;
   hoursColor?: string | null;
   hoursSize?: ShowroomTextSize | null;
+  detailsBackgroundColor?: string | null;
+  detailsBackgroundOpacity?: number | null;
   statistics: { id: string; value: string; label: string }[];
 };
 

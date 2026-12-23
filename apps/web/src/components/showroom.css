@@ -53,6 +53,15 @@
   gap: 0.46rem;
 }
 
+/* Optional panel from Strapi behind the location, appointment and hours only. */
+.showroom-details.has-background {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.85rem 1.25rem 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--showroom-details-background);
+}
+
 .showroom-detail {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr);
@@ -203,6 +212,11 @@
   .showroom-visit-card,
   .showroom-details {
     gap: 0.9cqw;
+  }
+
+  .showroom-details.has-background {
+    padding: 1.6cqw 2.6cqw 1.6cqw 2cqw;
+    border-radius: 2cqw;
   }
 
   .showroom-visit-title {

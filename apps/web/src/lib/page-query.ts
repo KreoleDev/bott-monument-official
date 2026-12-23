@@ -140,6 +140,8 @@ appointmentColor
 appointmentSize
 hoursColor
 hoursSize
+detailsBackgroundColor
+detailsBackgroundOpacity
 statistics { id
 value
 label } }
