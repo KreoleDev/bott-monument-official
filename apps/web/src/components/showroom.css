@@ -53,6 +53,15 @@
   gap: 0.46rem;
 }
 
+/* Optional panel from Strapi behind the location, appointment and hours only. */
+.showroom-details.has-background {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.85rem 1.25rem 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--showroom-details-background);
+}
+
 .showroom-detail {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr);
@@ -187,18 +196,59 @@
   }
 }
 
+/*
+ * Phones: the whole photo is only about 56% of the screen width tall, so every
+ * size here follows the photo's width (cqw) with no minimums. The text block
+ * is a smaller copy of the desktop one and always fits on the photo.
+ */
 @media (max-width: 700px) {
   #showroom {
     --showroom-header-height: calc(55px + 2rem);
+    --showroom-copy-width: 50%;
+    --showroom-copy-right: 4%;
+    container-type: inline-size;
   }
 
   .showroom-visit-card,
   .showroom-details {
-    gap: 0.3rem;
+    gap: 0.9cqw;
+  }
+
+  .showroom-details.has-background {
+    padding: 1.6cqw 2.6cqw 1.6cqw 2cqw;
+    border-radius: 2cqw;
+  }
+
+  .showroom-visit-title {
+    margin-bottom: 0.8cqw;
+    font-size: calc(5.2cqw * var(--showroom-title-scale, 1));
+    white-space: nowrap;
+  }
+
+  .showroom-detail {
+    grid-template-columns: 3.4cqw minmax(0, 1fr);
+    gap: 1.6cqw;
+    font-size: 3.2cqw;
+    line-height: 1.3;
+  }
+
+  .showroom-location {
+    font-size: calc(3.2cqw * var(--showroom-location-scale, 1));
+    line-height: 1.3;
+  }
+
+  .showroom-icon {
+    width: 3.4cqw;
+    height: 3.4cqw;
   }
 
   .showroom-cta {
-    margin-top: 0.55rem;
+    min-height: 0;
+    margin-top: 2cqw;
+    padding: 1.3cqw 4cqw;
+    border-width: 1px;
+    font-size: 3.2cqw;
+    box-shadow: 0 6px 14px rgba(53, 41, 28, 0.12);
   }
 }
 

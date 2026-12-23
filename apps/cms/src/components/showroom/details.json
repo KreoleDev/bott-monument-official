@@ -72,6 +72,16 @@
       ],
       "default": "medium"
     },
+    "detailsBackgroundColor": {
+      "type": "string",
+      "regex": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "detailsBackgroundOpacity": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 85
+    },
     "statistics": {
       "type": "component",
       "repeatable": true,

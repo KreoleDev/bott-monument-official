@@ -25,6 +25,7 @@ export async function seedShowroomDetailsLayout(strapi: Core.Strapi) {
   try {
     await applyLayout(strapi);
     await applyMoveLabels(strapi);
+    await applyBackgroundLayout(strapi);
   } catch (error) {
     strapi.log.warn(
       `Showroom details layout was not applied: ${error instanceof Error ? error.message : "Unknown error"}`,
@@ -116,4 +117,57 @@ async function applyMoveLabels(strapi: Core.Strapi) {
 
   await service.updateConfiguration(component, { ...configuration, metadatas });
   await store.set({ key: MOVE_LABELS_VERSION, value: true });
+}
+
+const BACKGROUND_LAYOUT_VERSION = "showroom-details-background-v1";
+
+/** Put the details background settings on one row, right after the text lines, once. */
+async function applyBackgroundLayout(strapi: Core.Strapi) {
+  const store = strapi.store({ type: "plugin", name: "bott-monument" });
+  if (await store.get({ key: BACKGROUND_LAYOUT_VERSION })) return;
+
+  const service = strapi.plugin("content-manager").service("components");
+  const component = service.findComponent(UID);
+  if (!component) return;
+
+  const config = (await service.findConfiguration(component)) as Configuration & {
+    uid?: string;
+    category?: string;
+  };
+  const { uid: _uid, category: _category, ...configuration } = config;
+  void _uid;
+  void _category;
+
+  const labels: Record<string, [string, string]> = {
+    detailsBackgroundColor: [
+      "Details background color",
+      "Hex color behind the location, appointment and hours only, e.g. #1C2733. Empty shows no background.",
+    ],
+    detailsBackgroundOpacity: [
+      "Details background opacity",
+      "0 to 100. 100 is solid, lower lets the photo show through. 85 is the default.",
+    ],
+  };
+
+  const metadatas = { ...configuration.metadatas };
+  for (const [key, [label, description]] of Object.entries(labels)) {
+    const current = metadatas[key] ?? {};
+    metadatas[key] = { ...current, edit: { ...(current.edit ?? {}), label, description } };
+  }
+
+  const edit = configuration.layouts.edit
+    .map((row) => row.filter(({ name }) => !(name in labels)))
+    .filter((row) => row.length > 0);
+  const statistics = edit.findIndex((row) => row.some(({ name }) => name === "statistics"));
+  edit.splice(statistics === -1 ? edit.length : statistics, 0, [
+    { name: "detailsBackgroundColor", size: 6 },
+    { name: "detailsBackgroundOpacity", size: 6 },
+  ]);
+
+  await service.updateConfiguration(component, {
+    ...configuration,
+    metadatas,
+    layouts: { ...configuration.layouts, edit },
+  });
+  await store.set({ key: BACKGROUND_LAYOUT_VERSION, value: true });
 }
