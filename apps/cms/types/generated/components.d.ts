@@ -380,6 +380,16 @@ export interface ShowroomDetails extends Struct.ComponentSchema {
       ['small', 'medium', 'large', 'xlarge']
     > &
       Schema.Attribute.DefaultTo<'medium'>;
+    detailsBackgroundColor: Schema.Attribute.String;
+    detailsBackgroundOpacity: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 100;
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<85>;
     hours: Schema.Attribute.Text;
     hoursColor: Schema.Attribute.String;
     hoursSize: Schema.Attribute.Enumeration<
