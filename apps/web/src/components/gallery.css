@@ -848,3 +848,150 @@
   background: var(--palette-gallery-surface-color, #17150d);
   color: var(--palette-gallery-surface-text-color, #f0ede8);
 }
+
+/*
+ * Gallery access dialog: never taller than the screen. The card scrolls inside
+ * itself, so its top is always reachable, and the close button stays in view.
+ */
+.mag-access-modal {
+  --mag-access-gap: 1.5rem;
+  box-sizing: border-box;
+  padding: var(--mag-access-gap);
+  overflow: hidden;
+}
+.mag-access-card {
+  box-sizing: border-box;
+  width: min(100%, 600px);
+  max-height: calc(100dvh - 2 * var(--mag-access-gap));
+  padding: 1.6rem 2rem 1.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mag-access-close {
+  position: sticky;
+  top: 0;
+  right: auto;
+  z-index: 1;
+  float: right;
+  width: 44px;
+  height: 44px;
+  margin: -0.7rem -1rem 0 0.5rem;
+  border-radius: 50%;
+  background: var(--palette-gallery-surface-color, #f7f3ed);
+}
+.mag-access-kicker {
+  margin-bottom: 0.5rem;
+}
+.mag-access-title {
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+.mag-access-copy {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.mag-access-form fieldset {
+  gap: 0.5rem;
+}
+.mag-access-form input:not([type="hidden"]) {
+  min-height: 44px;
+  margin-bottom: 0.3rem;
+  padding: 0.55rem 0.9rem;
+}
+.mag-access-privacy {
+  margin: 0 0 0.2rem;
+}
+.mag-access-call {
+  gap: 0 1rem;
+  margin-bottom: 0.3rem;
+  padding: 0.45rem 0.95rem;
+}
+.mag-access-call-note {
+  line-height: 1.35;
+}
+.mag-access-security {
+  margin: 0 0 0.3rem;
+}
+.mag-access-status {
+  min-height: 0;
+  margin: 0;
+}
+.mag-access-status:not(:empty) {
+  margin-top: 0.7rem;
+}
+
+/* Room for two columns: name beside email, phone number beside its note. */
+@media (min-width: 600px) {
+  .mag-access-form fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+  .mag-access-form fieldset > * {
+    grid-column: 1 / -1;
+  }
+  .mag-access-form label[for="galleryAccessName"] {
+    grid-area: 1 / 1;
+  }
+  .mag-access-form #galleryAccessName {
+    grid-area: 2 / 1;
+  }
+  .mag-access-form label[for="galleryAccessEmail"] {
+    grid-area: 1 / 2;
+  }
+  .mag-access-form #galleryAccessEmail {
+    grid-area: 2 / 2;
+  }
+  .mag-access-call {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .mag-access-call > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 599px) {
+  .mag-access-modal {
+    --mag-access-gap: 0.6rem;
+  }
+  .mag-access-card {
+    padding: 1.1rem 1.1rem 1rem;
+    border-radius: 16px;
+  }
+  .mag-access-close {
+    margin: -0.5rem -0.5rem 0 0.25rem;
+  }
+  .mag-access-title {
+    font-size: 1.7rem;
+  }
+  .mag-access-copy {
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .mag-access-privacy {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .mag-access-call-note {
+    font-size: 0.95rem;
+  }
+  .mag-access-form .mag-access-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .mag-access-form .mag-access-primary,
+  .mag-access-form .mag-access-secondary {
+    min-height: 46px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+  .mag-access-form .mag-access-primary {
+    flex: 1 1 auto;
+  }
+  .mag-access-form .mag-access-secondary {
+    flex: 0 0 auto;
+  }
+}
